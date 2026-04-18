@@ -511,43 +511,110 @@ const TOPICS = [
 ];
 
 const MCQ = [
+  // ── COMMUNITY DYNAMICS ──
   {topic:"community",q:"Which type of species interaction benefits BOTH organisms involved?",choices:["Competition","Predation","Mutualism","Commensalism"],answer:2,explain:"Mutualism (+/+) benefits both species, e.g. clownfish and sea anemones, or mycorrhizal fungi and plant roots."},
   {topic:"community",q:"The competitive exclusion principle states that:",choices:["Two species can share the exact same niche forever","Two species cannot occupy the exact same niche long-term","Predators always outcompete prey","Species with more resources always survive"],answer:1,explain:"Long-term coexistence on identical resources is impossible — one competitor will be excluded or forced to specialise."},
   {topic:"community",q:"Resource partitioning allows species to coexist by:",choices:["Eliminating the weaker competitor","Evolving to use different resources or parts of a habitat","Increasing the habitat's carrying capacity","Reducing predation on both species"],answer:1,explain:"By differentiating their niches (different food sizes, times of day, habitat zones), species reduce direct competition enough to coexist."},
   {topic:"community",q:"Which interaction has the sign (+/−)?",choices:["Mutualism","Commensalism","Competition","Predation"],answer:3,explain:"Predation and herbivory are both (+/−): the consumer benefits while the prey/plant is harmed."},
   {topic:"community",q:"A species' niche includes:",choices:["Only its diet","Only its physical habitat","Its resource use, habitat, behaviour, and role in the ecosystem","Only its interactions with predators"],answer:2,explain:"The niche is the full ecological role: what a species eats, where it lives, how it behaves, and how it interacts with other species."},
+  {topic:"community",q:"Commensalism is correctly described as:",choices:["Both species harmed","+/+ both benefit","One species benefits; the other is unaffected","One species benefits; the other is harmed"],answer:2,explain:"Commensalism (+/0): one species gains (e.g. barnacles on a whale), while the host is neither helped nor harmed."},
+  {topic:"community",q:"Which of the following is the best example of mutualism?",choices:["A tick feeding on a deer","A barnacle attached to a whale hull","Mycorrhizal fungi exchanging nutrients with plant roots","A lion hunting a zebra"],answer:2,explain:"Mycorrhizal fungi get carbohydrates from the plant while supplying the plant with water and minerals — both benefit."},
+  {topic:"community",q:"Herbivory is classified as which type of interaction?",choices:["+/+","+/−","−/−","+/0"],answer:1,explain:"Herbivory is (+/−): the herbivore gains nutrition while the plant is damaged. It mirrors predation in sign."},
+  {topic:"community",q:"Two warbler species forage at different heights in the same spruce tree. This is an example of:",choices:["Competitive exclusion","Mutualism","Resource partitioning","Commensalism"],answer:2,explain:"MacArthur's warblers are the classic textbook case: different foraging zones reduce direct competition and permit coexistence."},
+  {topic:"community",q:"A community's species diversity is determined by:",choices:["Only the number of species present","Only the physical environment","Species richness AND the relative abundance of those species","Only predator–prey relationships"],answer:2,explain:"Diversity encompasses both richness (how many species) and evenness (how equally abundant they are)."},
+  {topic:"community",q:"Which statement about competition is correct?",choices:["Competition always leads to one species going extinct","Competition can drive resource partitioning and niche differentiation","Competition is always interspecific (between different species)","Competition only occurs among plants"],answer:1,explain:"Competition can drive evolutionary divergence — species evolve to use different resources, reducing overlap and allowing coexistence."},
+  {topic:"community",q:"A keystone species is one that:",choices:["Is the most abundant species in a community","Has a disproportionately large effect on community structure relative to its biomass","Only interacts with one other species","Is always a top predator"],answer:1,explain:"Keystone species have outsized ecological roles — their removal dramatically restructures the community even if they are not the most numerous."},
+
+  // ── SUCCESSION ──
   {topic:"succession",q:"Primary succession begins on:",choices:["A recently burned forest","Bare rock or substrate with no existing soil","A logged hillside","Abandoned farmland"],answer:1,explain:"Primary succession starts from zero — bare rock, newly cooled lava, or a recently deglaciated landscape with no soil or seed bank."},
   {topic:"succession",q:"According to the intermediate disturbance hypothesis, species diversity peaks at:",choices:["Very high disturbance","Very low disturbance","Moderate disturbance","Zero disturbance"],answer:2,explain:"Moderate disturbance prevents competitive exclusion while still allowing recolonization — producing the highest coexistence of early- and late-successional species."},
   {topic:"succession",q:"Which best describes a pioneer species?",choices:["Slow-growing canopy tree dominating the climax community","Hardy colonizer of bare or severely disturbed habitats","Top predator controlling population sizes","Species requiring mature forest soil to germinate"],answer:1,explain:"Pioneer species (lichens, mosses, certain grasses) tolerate harsh, nutrient-poor conditions and begin soil formation."},
   {topic:"succession",q:"The stable endpoint of ecological succession is called the:",choices:["Pioneer community","Intermediate community","Climax community","Disturbance community"],answer:2,explain:"The climax community is the relatively stable assemblage that persists once succession has run its full course."},
   {topic:"succession",q:"Resistance, resilience, and return time all describe:",choices:["Measures of biodiversity","Aspects of community stability","Stages of succession","Types of species interactions"],answer:1,explain:"These are three ways to measure how a community responds to disturbance: resistance (avoids change), resilience (recovers quickly), return time (how long recovery takes)."},
+  {topic:"succession",q:"After a glacier retreats and exposes bare rock, which organisms typically colonize first?",choices:["Oak trees","Grasses and shrubs","Lichens and mosses","Ferns and conifers"],answer:2,explain:"Lichens and mosses are pioneer species — they tolerate nutrient-poor rock, begin weathering it, and produce the first thin organic layer."},
+  {topic:"succession",q:"Secondary succession occurs after:",choices:["A lava flow covers virgin land","Glacial retreat exposes bedrock","A disturbance that removes vegetation but leaves soil intact","The formation of a new volcanic island"],answer:2,explain:"Because secondary succession starts with existing soil and often a seed bank, it proceeds faster than primary succession."},
+  {topic:"succession",q:"The facilitation model of succession proposes that:",choices:["Each species inhibits the next from establishing","Species establish independently of one another","Early species modify the environment in ways that benefit later species","Disturbance is required for succession to proceed"],answer:2,explain:"Facilitation: pioneer species improve conditions (add organic matter, fix nitrogen) that then allow later, more demanding species to colonize."},
+  {topic:"succession",q:"The inhibition model of succession proposes that:",choices:["Early species facilitate the arrival of late species","Any established species resists replacement by other species","Disturbance accelerates succession","Species are tolerant of each other's presence"],answer:1,explain:"In the inhibition model, established species hold their ground and resist invasion — succession only advances when they die or are disturbed."},
+  {topic:"succession",q:"The tolerance model of succession proposes that:",choices:["Early species actively inhibit later ones","Species can establish at any time but late-successional species are competitively superior","Facilitation drives all successional change","Disturbance is the only driver of community change"],answer:1,explain:"In the tolerance model, species can arrive at any time, but late-successional species eventually dominate because they are better competitors."},
+  {topic:"succession",q:"A community with HIGH resistance to disturbance:",choices:["Returns quickly to its original state after disturbance","Changes very little when a disturbance occurs","Has a short return time","Has many pioneer species"],answer:1,explain:"Resistance = the ability to avoid being changed in the first place. A resistant community shows little deflection when disturbed."},
+  {topic:"succession",q:"Which scenario best illustrates secondary succession?",choices:["Lichens colonizing fresh lava","Forest regrowth on an abandoned agricultural field","Plants establishing on a newly formed volcanic island","Mosses growing on newly exposed glacial rock"],answer:1,explain:"Abandoned farmland retains soil and often seeds — classic secondary succession. The other scenarios start from scratch (primary succession)."},
+
+  // ── HUMAN EVOLUTION ──
   {topic:"evolution",q:"Bipedalism is thought to have evolved primarily because it:",choices:["Made hominins faster than quadrupeds","Provided energy efficiency, better thermoregulation, and freed the hands","Improved climbing in forested environments","Allowed better access to aquatic food sources"],answer:1,explain:"On open savannas, upright walking is more energy-efficient, reduces sun-exposed body surface, and frees the hands for carrying tools, food, and infants."},
   {topic:"evolution",q:"Which hominin is associated with the first stone tools?",choices:["Australopithecus","Homo sapiens","Homo habilis","Homo erectus"],answer:2,explain:"Homo habilis ('handy man') is linked to the Oldowan stone tool tradition, the oldest known toolkit."},
   {topic:"evolution",q:"The Out-of-Africa hypothesis states that:",choices:["Humans evolved independently on multiple continents","Modern Homo sapiens originated in Africa and migrated globally","Neanderthals are the direct ancestors of Europeans","All hominins went extinct before Homo sapiens appeared"],answer:1,explain:"Fossil and genetic evidence consistently support a single African origin for modern humans, followed by global dispersal."},
   {topic:"evolution",q:"Which environmental shift most directly drove early hominin evolution toward bipedalism?",choices:["Rising sea levels","Drying and cooling trends creating African savannas","Increased volcanic eruptions","Mass extinction of large predators"],answer:1,explain:"Climate-driven aridification reduced forests in Africa, opening grasslands that favoured upright, efficient locomotion."},
   {topic:"evolution",q:"The correct chronological order of major hominin species is:",choices:["Homo sapiens → Homo erectus → Homo habilis → Australopithecus","Homo habilis → Australopithecus → Homo erectus → Homo sapiens","Australopithecus → Homo habilis → Homo erectus → Homo sapiens","Homo erectus → Australopithecus → Homo sapiens → Homo habilis"],answer:2,explain:"Australopithecus (earliest bipedal) → Homo habilis (tools) → Homo erectus (fire, migration) → Homo sapiens (complex culture)."},
+  {topic:"evolution",q:"Which hominin was the first to use fire and migrate out of Africa?",choices:["Australopithecus","Homo habilis","Homo neanderthalensis","Homo erectus"],answer:3,explain:"Homo erectus mastered fire use and spread from Africa into Europe and Asia — the first hominin to achieve intercontinental migration."},
+  {topic:"evolution",q:"Neanderthals and modern humans are thought to have:",choices:["Never been in contact","Interbred, leaving genetic traces in non-African modern humans","Evolved on entirely separate continents","Been the same species"],answer:1,explain:"Genomic studies show that non-African people carry 1–4% Neanderthal DNA, evidence of interbreeding when the two populations overlapped."},
+  {topic:"evolution",q:"Which primate trait is shared by all members of the order Primates?",choices:["Bipedal locomotion","Grasping hands and forward-facing eyes","Loss of the tail","Very large brain relative to body size"],answer:1,explain:"Grasping hands (for tree life) and forward-facing eyes (for depth perception) are ancestral primate traits present across the order."},
+  {topic:"evolution",q:"'Morphological innovation' in the context of human evolution refers to:",choices:["The spread of humans to new geographic regions","New physical traits (e.g. larger brains, bipedal skeleton) that opened new ecological possibilities","The use of symbolic language","Changes in social group size"],answer:1,explain:"Morphological innovations — upright posture, enlarged brain, precision grip — are key anatomical changes that enabled new behaviours and lifestyles."},
+  {topic:"evolution",q:"Homo sapiens is described as 'the only survivor of an adaptive radiation of hominids.' This means:",choices:["Homo sapiens evolved without any ancestral species","Many hominin species arose over 4–5 million years, but only Homo sapiens survives today","All hominins migrated out of Africa simultaneously","Homo sapiens evolved directly from chimpanzees"],answer:1,explain:"An adaptive radiation of hominids produced Australopithecus, Homo habilis, H. erectus, Neanderthals, and others — all now extinct except us."},
+  {topic:"evolution",q:"Increased brain size in the hominin lineage correlates with:",choices:["Decreased social complexity","More complex tools and cultural behaviour","Reduced dietary breadth","Slower reproductive rates exclusively"],answer:1,explain:"Expanding brain size (encephalization) tracks directly with increasingly sophisticated tools, social structures, language, and symbolic behaviour."},
+  {topic:"evolution",q:"Which line of evidence most directly supports the Out-of-Africa model?",choices:["The fossil record shows no hominins outside Africa","Mitochondrial DNA diversity is highest in African populations","Modern humans in Europe are taller than African populations","All ancient stone tools are found only in Africa"],answer:1,explain:"Higher mtDNA diversity in African populations indicates a longer evolutionary history there — consistent with an African origin and subsequent population bottleneck during migration."},
+
+  // ── EXTINCTIONS ──
   {topic:"extinction",q:"The Permian mass extinction was the largest, eliminating roughly:",choices:["30% of species","50% of species","70% of species","96% of marine species"],answer:3,explain:"The end-Permian event (~252 Ma) killed an estimated 96% of marine species and 70% of terrestrial vertebrates — easily the worst in the fossil record."},
   {topic:"extinction",q:"In the HIPPO model, the letters stand for:",choices:["Heat, Invasives, Pollution, Parasites, Overhunting","Habitat loss, Invasive species, Pollution, Population growth, Overexploitation","Humans, Industrialization, Pollution, Predation, Overfishing","Habitat, Isolation, Pesticides, Population, Overgrazing"],answer:1,explain:"HIPPO = Habitat destruction · Invasive species · Pollution · Population growth (human) · Overexploitation — the main anthropogenic extinction drivers."},
   {topic:"extinction",q:"Background extinction rate refers to:",choices:["The rate caused by human activity","The rate during a mass extinction","The normal baseline rate of species loss over geological time","The extinction rate in isolated island populations only"],answer:2,explain:"Background extinction is the slow, ongoing loss of species that occurs even without a mass extinction event."},
   {topic:"extinction",q:"The mass extinction that ended non-avian dinosaurs was the:",choices:["Permian extinction","Ordovician extinction","Triassic extinction","Cretaceous-Paleogene extinction"],answer:3,explain:"The K-Pg extinction ~66 Ma was likely triggered by an asteroid impact plus Deccan Traps volcanism, ending the dinosaurs and ~75% of species."},
   {topic:"extinction",q:"The 6th mass extinction differs from the previous five mainly because it is:",choices:["Slower than all previous extinctions","Caused by a single asteroid","Primarily driven by human activities","Occurring only in marine ecosystems"],answer:2,explain:"For the first time, a mass extinction is primarily anthropogenic — driven by habitat destruction, climate change, overexploitation, and other human pressures."},
+  {topic:"extinction",q:"Which of the Big 5 mass extinctions is thought to have been caused largely by an asteroid impact?",choices:["Ordovician","Permian","Triassic","Cretaceous-Paleogene"],answer:3,explain:"The Chicxulub impactor (~66 Ma) is strongly linked to the K-Pg extinction. The other Big 5 events have different primary causes."},
+  {topic:"extinction",q:"Following the K-Pg mass extinction, which group diversified explosively to fill vacated ecological niches?",choices:["Reptiles","Amphibians","Mammals","Fishes"],answer:2,explain:"With non-avian dinosaurs gone, mammals underwent a spectacular adaptive radiation in the Paleogene, diversifying into nearly all major modern groups."},
+  {topic:"extinction",q:"Climate change accelerates extinction risk primarily by:",choices:["Directly killing all individuals of affected species","Altering habitats faster than many species can adapt or migrate","Increasing competition among introduced species","Reducing predation pressure"],answer:1,explain:"Rapid climate shifts compress the time available for evolutionary adaptation or range shifts, leaving species stranded in deteriorating habitats."},
+  {topic:"extinction",q:"Which of the following is the SINGLE greatest driver of current species extinctions?",choices:["Invasive species","Pollution","Habitat destruction","Overexploitation"],answer:2,explain:"Habitat destruction — deforestation, wetland drainage, urban sprawl — is consistently ranked as the leading cause of current biodiversity loss."},
+  {topic:"extinction",q:"The Ordovician mass extinction (~443 Ma) is thought to have been triggered primarily by:",choices:["A large asteroid impact","Glaciation and sea-level fall","Massive volcanic eruptions","An ocean anoxia event alone"],answer:1,explain:"The Ordovician extinction is linked to a brief but severe glaciation that lowered sea levels and cooled shallow marine environments where most animal life existed."},
+  {topic:"extinction",q:"Current species extinction rates are estimated to be how many times above background levels?",choices:["Same as background","2–5 times higher","10–100 times higher","1,000–10,000 times higher"],answer:3,explain:"Studies estimate current rates are 100–1,000× (some say up to 10,000×) the background rate — a hallmark of a mass extinction in progress."},
+  {topic:"extinction",q:"Which statement about invasive species is correct?",choices:["They only affect islands, not continents","They can outcompete native species and alter entire ecosystems","They always go extinct quickly in new environments","They are beneficial because they increase biodiversity"],answer:1,explain:"Invasive species often lack natural predators in new environments, allowing them to outcompete natives, alter food webs, and reduce local biodiversity."},
+
+  // ── CONSERVATION ──
   {topic:"conservation",q:"Conservation biology is best defined as:",choices:["The study of agricultural pest control","A field focused on protecting and restoring biodiversity","The management of game species for hunting","The chemistry of environmental pollutants"],answer:1,explain:"Conservation biology is a mission-oriented discipline that synthesises ecology, genetics, and social science to protect biodiversity and restore ecosystems."},
   {topic:"conservation",q:"Which of these is a standard conservation strategy?",choices:["Randomly introducing apex predators everywhere","Maximising total NPP through monocultures","Establishing protected areas and wildlife reserves","Removing all non-native species from every ecosystem"],answer:2,explain:"Protected areas (national parks, marine reserves, wildlife corridors) are a cornerstone conservation strategy alongside habitat restoration and sustainable use."},
+  {topic:"conservation",q:"Net Primary Productivity (NPP) is important to conservation because:",choices:["It measures the total number of species in an ecosystem","It represents the energy available to all other trophic levels","It equals the total biomass of all producers","It determines extinction rates directly"],answer:1,explain:"NPP is the energy fixed by photosynthesis minus plant respiration — it fuels every consumer in the food web and sets the ceiling on ecosystem productivity."},
+  {topic:"conservation",q:"The ecological footprint measures:",choices:["The area of land a species' population covers","The total amount of biologically productive land and water needed to support a population's consumption","The carbon emissions of a single individual","The number of species lost per year"],answer:1,explain:"The ecological footprint quantifies the biocapacity required to produce resources consumed and absorb waste — a measure of human demand on nature."},
+  {topic:"conservation",q:"Biodiversity loss matters for human wellbeing primarily because:",choices:["Ecosystems with fewer species are always prettier","Diverse ecosystems provide services like clean water, pollination, medicine, and climate regulation","Endangered species are economically valuable for tourism only","Biodiversity loss reduces competition, making agriculture easier"],answer:1,explain:"Biodiversity underpins ecosystem services — pollination, water filtration, carbon storage, nutrient cycling, and disease regulation — that human civilisation depends on."},
+  {topic:"conservation",q:"Which of the following best describes a 'restoration' conservation approach?",choices:["Preventing humans from entering natural areas","Actively rehabilitating degraded habitats to increase biodiversity","Studying species in zoos without returning them to the wild","Passing laws to punish poachers"],answer:1,explain:"Ecological restoration actively repairs damaged ecosystems — replanting native vegetation, reintroducing species, removing invasives, and restoring hydrology."},
+  {topic:"conservation",q:"Sustainable use practices in conservation aim to:",choices:["Stop all human harvesting of natural resources","Allow resource use at rates that do not exceed ecosystem regeneration","Maximise short-term economic output from natural systems","Restrict conservation to wealthy nations"],answer:1,explain:"Sustainability means meeting present needs without compromising the ability of future generations to meet theirs — balancing use with regeneration."},
+  {topic:"conservation",q:"Why is North Carolina notable for conservation biology?",choices:["It has no endangered species","It contains exceptionally high biodiversity and several significant conservation projects","It was the first state to ban all pesticides","It has the largest protected area in the US"],answer:1,explain:"NC is a biodiversity hotspot (especially for salamanders, freshwater mussels, and plants) and hosts major conservation efforts in the Sandhills, coastal habitats, and the Appalachians."},
 ];
 
 const FILL = [
+  // community
   {topic:"community",q:"The full ecological role a species plays — including its resource use, habitat, and behaviour — is called its _____.",answer:"niche",accept:["niche"]},
+  {topic:"community",q:"When competing species evolve to use different resources and thereby reduce competition, this is called resource _____.",answer:"partitioning",accept:["partitioning","resource partitioning"]},
+  {topic:"community",q:"The principle that two species cannot occupy the exact same niche long-term is the competitive _____ principle.",answer:"exclusion",accept:["exclusion","competitive exclusion"]},
+  {topic:"community",q:"An interaction that is +/+ where both species benefit is called _____.",answer:"mutualism",accept:["mutualism"]},
+  {topic:"community",q:"An interaction that is +/0 where one species benefits and the other is unaffected is called _____.",answer:"commensalism",accept:["commensalism"]},
+  {topic:"community",q:"Communities are shaped by species interactions AND the _____ environment.",answer:"physical",accept:["physical","abiotic"]},
+  // succession
   {topic:"succession",q:"Ecological _____ is the process by which communities change over time.",answer:"succession",accept:["succession"]},
   {topic:"succession",q:"_____ succession begins on bare rock with no existing soil.",answer:"primary",accept:["primary","primary succession"]},
+  {topic:"succession",q:"_____ succession occurs after a disturbance on land that still has existing soil.",answer:"secondary",accept:["secondary","secondary succession"]},
+  {topic:"succession",q:"At _____ disturbance levels, the intermediate disturbance hypothesis predicts the highest species diversity.",answer:"moderate",accept:["moderate","intermediate"]},
+  {topic:"succession",q:"In the _____ model of succession, early species improve the environment for later-arriving species.",answer:"facilitation",accept:["facilitation"]},
+  {topic:"succession",q:"In the _____ model of succession, any established species resists replacement until it dies.",answer:"inhibition",accept:["inhibition"]},
+  {topic:"succession",q:"A community's ability to avoid being changed by a disturbance is called _____.",answer:"resistance",accept:["resistance"]},
+  {topic:"succession",q:"A community's ability to return to its original state after a disturbance is called _____.",answer:"resilience",accept:["resilience"]},
+  // evolution
   {topic:"evolution",q:"Walking upright on two legs is termed _____.",answer:"bipedalism",accept:["bipedalism","bipedal locomotion","bipedal walking"]},
   {topic:"evolution",q:"The _____ hypothesis proposes that modern Homo sapiens originated in Africa and spread globally.",answer:"out-of-africa",accept:["out-of-africa","out of africa","african origin","out of africa hypothesis"]},
+  {topic:"evolution",q:"_____ was the first hominin associated with stone tool use.",answer:"homo habilis",accept:["homo habilis","habilis","h. habilis"]},
+  {topic:"evolution",q:"The earliest fully bipedal hominin genus was _____.",answer:"australopithecus",accept:["australopithecus"]},
+  {topic:"evolution",q:"_____ was the first hominin to use fire and migrate out of Africa.",answer:"homo erectus",accept:["homo erectus","erectus","h. erectus"]},
+  {topic:"evolution",q:"Neanderthals and modern humans interbred, leaving _____ DNA in the genomes of non-African people today.",answer:"neanderthal",accept:["neanderthal","neanderthal dna","neandertal"]},
+  {topic:"evolution",q:"New physical traits that open ecological opportunities during evolution are called morphological _____.",answer:"innovations",accept:["innovations","innovation"]},
+  // extinction
   {topic:"extinction",q:"The acronym _____ summarises the main drivers of the 6th mass extinction.",answer:"hippo",accept:["hippo"]},
   {topic:"extinction",q:"The _____ extinction (~252 Ma) was the largest of the Big 5, killing ~96% of marine species.",answer:"permian",accept:["permian","permian extinction","end-permian"]},
-  {topic:"community",q:"When competing species evolve to use different resources and thereby reduce competition, this is called resource _____.",answer:"partitioning",accept:["partitioning","resource partitioning"]},
-  {topic:"evolution",q:"_____ was the first hominin associated with stone tool use.",answer:"homo habilis",accept:["homo habilis","habilis","h. habilis"]},
+  {topic:"extinction",q:"The slow, ongoing baseline rate of species loss is called the _____ extinction rate.",answer:"background",accept:["background","background extinction"]},
+  {topic:"extinction",q:"The K-Pg extinction ended the non-avian _____, allowing mammals to diversify.",answer:"dinosaurs",accept:["dinosaurs","non-avian dinosaurs"]},
+  {topic:"extinction",q:"Current extinction rates are estimated to be _____ to 1,000 times above the background rate.",answer:"100",accept:["100","100 times","one hundred"]},
+  {topic:"extinction",q:"The 'H' in HIPPO stands for _____ destruction.",answer:"habitat",accept:["habitat","habitat destruction"]},
+  // conservation
   {topic:"conservation",q:"_____ biology is the field dedicated to protecting and restoring biodiversity.",answer:"conservation",accept:["conservation"]},
-  {topic:"succession",q:"At _____ disturbance levels, the intermediate disturbance hypothesis predicts the highest species diversity.",answer:"moderate",accept:["moderate","intermediate"]},
-  {topic:"evolution",q:"The earliest fully bipedal hominin genus was _____.",answer:"australopithecus",accept:["australopithecus"]},
+  {topic:"conservation",q:"The total biologically productive land and water needed to support a population is measured by its ecological _____.",answer:"footprint",accept:["footprint","ecological footprint"]},
+  {topic:"conservation",q:"Net _____ productivity (NPP) is the energy available to all consumers in an ecosystem.",answer:"primary",accept:["primary","net primary"]},
+  {topic:"conservation",q:"Allowing resource use at rates that do not exceed ecosystem regeneration is called _____ use.",answer:"sustainable",accept:["sustainable","sustainable use"]},
 ];
 
 const MATCH = [
@@ -557,11 +624,23 @@ const MATCH = [
     {term:"Competition",def:"-/- interaction; both species are harmed"},
     {term:"Predation",def:"+/- interaction; predator benefits, prey harmed"},
   ]},
+  {topic:"community",pairs:[
+    {term:"Niche",def:"Full ecological role of a species in its community"},
+    {term:"Resource partitioning",def:"Evolving to use different resources to reduce competition"},
+    {term:"Competitive exclusion",def:"Principle: two species cannot share identical niches long-term"},
+    {term:"Keystone species",def:"Species with outsized community effect relative to its biomass"},
+  ]},
   {topic:"succession",pairs:[
     {term:"Pioneer species",def:"Hardy early colonizers of bare or disturbed habitat"},
     {term:"Climax community",def:"Stable endpoint of ecological succession"},
     {term:"Primary succession",def:"Succession starting from bare rock with no soil"},
     {term:"Secondary succession",def:"Succession on existing soil after a disturbance"},
+  ]},
+  {topic:"succession",pairs:[
+    {term:"Facilitation",def:"Early species improve conditions for later species"},
+    {term:"Inhibition",def:"Established species resist replacement by others"},
+    {term:"Resistance",def:"Ability to avoid change when disturbed"},
+    {term:"Resilience",def:"Ability to recover quickly after disturbance"},
   ]},
   {topic:"evolution",pairs:[
     {term:"Australopithecus",def:"Earliest bipedal hominin genus"},
@@ -569,17 +648,35 @@ const MATCH = [
     {term:"Homo erectus",def:"Used fire and was first to migrate out of Africa"},
     {term:"Bipedalism",def:"Upright two-legged locomotion; energy-efficient on savannas"},
   ]},
+  {topic:"evolution",pairs:[
+    {term:"Out-of-Africa",def:"Hypothesis that modern humans originated in Africa then spread globally"},
+    {term:"Neanderthals",def:"Closely related hominins who interbred with modern humans"},
+    {term:"Morphological innovation",def:"New physical traits that open new ecological opportunities"},
+    {term:"Encephalization",def:"Trend of increasing brain size across hominin evolution"},
+  ]},
   {topic:"extinction",pairs:[
     {term:"Background extinction",def:"Normal baseline rate of species loss over geological time"},
     {term:"Permian extinction",def:"Largest mass extinction; ~96% of marine species lost"},
     {term:"HIPPO",def:"Acronym for the main drivers of the 6th mass extinction"},
     {term:"K-Pg extinction",def:"Mass extinction event that ended non-avian dinosaurs"},
   ]},
+  {topic:"extinction",pairs:[
+    {term:"Habitat destruction",def:"The 'H' in HIPPO; single largest driver of current extinctions"},
+    {term:"Invasive species",def:"The 'I' in HIPPO; outcompete natives after introduction"},
+    {term:"Overexploitation",def:"The 'O' in HIPPO; harvesting species faster than they reproduce"},
+    {term:"Mass extinction",def:"Rapid global loss of >75% of species in a geologically short time"},
+  ]},
   {topic:"conservation",pairs:[
     {term:"Conservation biology",def:"Field dedicated to protecting and restoring biodiversity"},
-    {term:"Invasive species",def:"The 'I' in HIPPO; disrupt ecosystems after introduction"},
+    {term:"Ecological footprint",def:"Bioproductive land and water needed to support a population"},
     {term:"Protected areas",def:"Reserves and parks used as a core conservation strategy"},
-    {term:"Overexploitation",def:"The 'O' in HIPPO; unsustainable harvesting of species"},
+    {term:"Sustainable use",def:"Using resources at rates that ecosystems can regenerate"},
+  ]},
+  {topic:"conservation",pairs:[
+    {term:"NPP",def:"Net primary productivity; energy available to all consumers"},
+    {term:"Restoration",def:"Actively rehabilitating degraded habitats"},
+    {term:"Biodiversity",def:"Variety of life at genetic, species, and ecosystem levels"},
+    {term:"Ecosystem services",def:"Benefits humans receive from functioning ecosystems"},
   ]},
 ];
 
