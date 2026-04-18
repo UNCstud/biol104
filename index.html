@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Unit 4 Biology — Review Game</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2433;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.15);
+    --text: #e8f0fe;
+    --muted: #8b9ab8;
+    --green: #3ddc84;
+    --green-dim: rgba(61,220,132,0.12);
+    --green-text: #a8f5c5;
+    --red: #ff6b6b;
+    --red-dim: rgba(255,107,107,0.12);
+    --red-text: #ffb3b3;
+    --amber: #ffb830;
+    --amber-dim: rgba(255,184,48,0.12);
+    --blue: #4d9ef7;
+    --blue-dim: rgba(77,158,247,0.12);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(61,220,132,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 80%, rgba(77,158,247,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 700px;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; animation: fadeIn 0.3s ease; }
+  .screen.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ── HEADER BADGE ── */
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 2px;
+    background: var(--green);
+    border-radius: 1px;
+  }
+
+  /* ── START SCREEN ── */
+  .start-hero { margin-bottom: 2.5rem; }
+  .start-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.75rem;
+    background: linear-gradient(135deg, #e8f0fe 0%, #a8c5ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .start-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.65;
+    max-width: 500px;
+  }
+
+  /* Mode cards */
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.75rem;
+  }
+  .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 2rem; }
+  .mode-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    text-align: center;
+  }
+  .mode-card:hover { border-color: var(--border2); background: var(--surface2); transform: translateY(-2px); }
+  .mode-card.selected { border-color: var(--green); background: var(--green-dim); }
+  .mode-icon { font-size: 22px; margin-bottom: 8px; }
+  .mode-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .mode-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+  /* Topic pills */
+  .topic-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
+  .topic-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .topic-btn:hover { border-color: var(--border2); color: var(--text); }
+  .topic-btn.selected { border-color: var(--green); color: var(--green-text); background: var(--green-dim); }
+
+  /* CTA */
+  .cta-btn {
+    width: 100%;
+    padding: 15px;
+    background: var(--green);
+    color: #0d1117;
+    border: none;
+    border-radius: var(--radius);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: opacity 0.15s, transform 0.15s;
+    letter-spacing: 0.01em;
+  }
+  .cta-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+  .cta-btn:active { transform: scale(0.99); }
+  .cta-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
+
+  /* ── HUD ── */
+  .hud {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.75rem;
+  }
+  .hud-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--muted);
+  }
+  .hud-pill.score { color: var(--green); border-color: rgba(61,220,132,0.3); background: var(--green-dim); }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--surface2);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--green);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* ── QUESTION CARD ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+  }
+  .q-topic-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    background: var(--blue-dim);
+    border-radius: 99px;
+    padding: 4px 12px;
+    margin-bottom: 1rem;
+  }
+  .q-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-bottom: 1.5rem;
+    color: var(--text);
+  }
+
+  /* MCQ */
+  .choices { display: grid; gap: 8px; }
+  .choice-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.5;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .choice-btn:hover:not(:disabled) { border-color: var(--border2); background: #222d3a; }
+  .choice-btn.correct { background: var(--green-dim); border-color: var(--green); color: var(--green-text); }
+  .choice-btn.wrong { background: var(--red-dim); border-color: var(--red); color: var(--red-text); }
+  .choice-btn:disabled { cursor: default; }
+
+  /* Feedback */
+  .feedback {
+    margin-top: 1rem;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+  }
+  .feedback.show { display: block; animation: fadeIn 0.2s ease; }
+  .feedback.correct { background: var(--green-dim); border: 1px solid rgba(61,220,132,0.3); color: var(--green-text); }
+  .feedback.wrong { background: var(--red-dim); border: 1px solid rgba(255,107,107,0.3); color: var(--red-text); }
+
+  /* Fill */
+  .fill-input {
+    width: 100%;
+    padding: 12px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    margin-bottom: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .fill-input:focus { border-color: var(--green); }
+  .fill-input:disabled { opacity: 0.5; }
+  .check-btn {
+    padding: 10px 24px;
+    background: var(--surface2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+  }
+  .check-btn:hover:not(:disabled) { background: #222d3a; }
+
+  /* Match */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .match-col-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .match-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    margin-bottom: 6px;
+    line-height: 1.4;
+    color: var(--text);
+    transition: border-color 0.15s, background 0.15s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .match-item:hover:not(.locked):not(.matched-correct) { border-color: var(--border2); }
+  .match-item.selected { border-color: var(--blue); background: var(--blue-dim); color: #c5dcff; }
+  .match-item.matched-correct { border-color: var(--green); background: var(--green-dim); color: var(--green-text); cursor: default; }
+  .match-item.matched-wrong { border-color: var(--red); background: var(--red-dim); color: var(--red-text); }
+  .match-item.locked { cursor: default; opacity: 0.45; }
+  .match-progress { font-size: 13px; color: var(--muted); margin-bottom: 1rem; }
+
+  /* Next button */
+  .next-btn {
+    margin-top: 1rem;
+    padding: 10px 22px;
+    background: transparent;
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: border-color 0.15s, color 0.15s;
+    display: none;
+  }
+  .next-btn.show { display: inline-flex; align-items: center; gap: 6px; animation: fadeIn 0.2s ease; }
+  .next-btn:hover { border-color: var(--text); color: var(--text); }
+
+  /* ── RESULTS ── */
+  .result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--green);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .result-denom { font-size: 15px; color: var(--muted); margin-bottom: 0.5rem; }
+  .result-grade {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0;
+  }
+
+  .breakdown-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 1.5rem; }
+  .breakdown-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 16px;
+    text-align: left;
+  }
+  .breakdown-topic { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .breakdown-score { font-size: 16px; font-weight: 600; }
+  .breakdown-score.hi { color: var(--green); }
+  .breakdown-score.mid { color: var(--amber); }
+  .breakdown-score.lo { color: var(--red); }
+
+  .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ghost-btn {
+    padding: 13px;
+    background: var(--surface);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+  }
+  .ghost-btn:hover { background: var(--surface2); }
+
+  /* Divider */
+  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  @media (max-width: 500px) {
+    .start-title { font-size: 30px; }
+    .mode-grid { grid-template-columns: 1fr; }
+    .match-grid { grid-template-columns: 1fr; }
+    .result-actions { grid-template-columns: 1fr; }
+    .breakdown-grid { grid-template-columns: 1fr; }
+    .q-card { padding: 1.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- START -->
+  <div id="screen-start" class="screen active">
+    <div class="start-hero">
+      <div class="eyebrow">Biology · Unit 4</div>
+      <h1 class="start-title">Community, Evolution &amp; Extinction</h1>
+      <p class="start-sub">Test your knowledge across community dynamics, human evolution, and the forces behind extinction. Pick a mode, choose your topics, and go.</p>
+    </div>
+
+    <p class="section-label">Game mode</p>
+    <div class="mode-grid">
+      <div class="mode-card selected" data-mode="mcq">
+        <div class="mode-icon">🧠</div>
+        <div class="mode-name">Multiple choice</div>
+        <div class="mode-desc">4 options, instant feedback</div>
+      </div>
+      <div class="mode-card" data-mode="fill">
+        <div class="mode-icon">✏️</div>
+        <div class="mode-name">Fill in blank</div>
+        <div class="mode-desc">Type the missing term</div>
+      </div>
+      <div class="mode-card" data-mode="match">
+        <div class="mode-icon">🔗</div>
+        <div class="mode-name">Match up</div>
+        <div class="mode-desc">Terms to definitions</div>
+      </div>
+    </div>
+
+    <p class="section-label">Topics</p>
+    <div class="topic-grid" id="topic-grid"></div>
+
+    <div class="divider"></div>
+    <button class="cta-btn" id="start-btn">Start reviewing →</button>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="screen-question" class="screen">
+    <div class="hud">
+      <span class="hud-pill" id="q-counter">1 / 10</span>
+      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+      <span class="hud-pill score" id="score-pill">0 pts</span>
+    </div>
+
+    <div class="q-card">
+      <span class="q-topic-tag" id="q-tag">Topic</span>
+      <p class="q-text" id="q-text"></p>
+
+      <!-- MCQ -->
+      <div id="mcq-zone">
+        <div class="choices" id="choices"></div>
+        <div class="feedback" id="mcq-feedback"></div>
+        <button class="next-btn" id="mcq-next">Next →</button>
+      </div>
+
+      <!-- FILL -->
+      <div id="fill-zone" style="display:none">
+        <input class="fill-input" id="fill-input" placeholder="Your answer…" autocomplete="off" spellcheck="false" />
+        <button class="check-btn" id="fill-check">Check answer</button>
+        <div class="feedback" id="fill-feedback"></div>
+        <button class="next-btn" id="fill-next">Next →</button>
+      </div>
+
+      <!-- MATCH -->
+      <div id="match-zone" style="display:none">
+        <p class="match-progress" id="match-progress">0 / 4 matched</p>
+        <div class="match-grid">
+          <div>
+            <p class="match-col-label">Term</p>
+            <div id="match-terms"></div>
+          </div>
+          <div>
+            <p class="match-col-label">Definition</p>
+            <div id="match-defs"></div>
+          </div>
+        </div>
+        <div class="feedback" id="match-feedback"></div>
+        <button class="next-btn" id="match-next">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="screen-result" class="screen">
+    <div class="eyebrow">Results</div>
+    <div class="result-card">
+      <div class="result-score" id="res-score">0</div>
+      <div class="result-denom" id="res-denom">out of 100 points</div>
+      <div class="result-grade" id="res-grade"></div>
+    </div>
+
+    <p class="section-label">Topic breakdown</p>
+    <div class="breakdown-grid" id="breakdown"></div>
+
+    <div class="result-actions">
+      <button class="ghost-btn" onclick="restartGame()">← Play again</button>
+      <button class="cta-btn" style="font-size:14px" onclick="window.print()">Save results</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const TOPICS = [
+  { id:"community",   label:"Community dynamics" },
+  { id:"succession",  label:"Succession" },
+  { id:"evolution",   label:"Human evolution" },
+  { id:"extinction",  label:"Extinctions & HIPPO" },
+  { id:"conservation",label:"Conservation" },
+];
+
+const MCQ = [
+  {topic:"community",q:"Which type of species interaction benefits BOTH organisms involved?",choices:["Competition","Predation","Mutualism","Commensalism"],answer:2,explain:"Mutualism (+/+) benefits both species, e.g. clownfish and sea anemones, or mycorrhizal fungi and plant roots."},
+  {topic:"community",q:"The competitive exclusion principle states that:",choices:["Two species can share the exact same niche forever","Two species cannot occupy the exact same niche long-term","Predators always outcompete prey","Species with more resources always survive"],answer:1,explain:"Long-term coexistence on identical resources is impossible — one competitor will be excluded or forced to specialise."},
+  {topic:"community",q:"Resource partitioning allows species to coexist by:",choices:["Eliminating the weaker competitor","Evolving to use different resources or parts of a habitat","Increasing the habitat's carrying capacity","Reducing predation on both species"],answer:1,explain:"By differentiating their niches (different food sizes, times of day, habitat zones), species reduce direct competition enough to coexist."},
+  {topic:"community",q:"Which interaction has the sign (+/−)?",choices:["Mutualism","Commensalism","Competition","Predation"],answer:3,explain:"Predation and herbivory are both (+/−): the consumer benefits while the prey/plant is harmed."},
+  {topic:"community",q:"A species' niche includes:",choices:["Only its diet","Only its physical habitat","Its resource use, habitat, behaviour, and role in the ecosystem","Only its interactions with predators"],answer:2,explain:"The niche is the full ecological role: what a species eats, where it lives, how it behaves, and how it interacts with other species."},
+  {topic:"succession",q:"Primary succession begins on:",choices:["A recently burned forest","Bare rock or substrate with no existing soil","A logged hillside","Abandoned farmland"],answer:1,explain:"Primary succession starts from zero — bare rock, newly cooled lava, or a recently deglaciated landscape with no soil or seed bank."},
+  {topic:"succession",q:"According to the intermediate disturbance hypothesis, species diversity peaks at:",choices:["Very high disturbance","Very low disturbance","Moderate disturbance","Zero disturbance"],answer:2,explain:"Moderate disturbance prevents competitive exclusion while still allowing recolonization — producing the highest coexistence of early- and late-successional species."},
+  {topic:"succession",q:"Which best describes a pioneer species?",choices:["Slow-growing canopy tree dominating the climax community","Hardy colonizer of bare or severely disturbed habitats","Top predator controlling population sizes","Species requiring mature forest soil to germinate"],answer:1,explain:"Pioneer species (lichens, mosses, certain grasses) tolerate harsh, nutrient-poor conditions and begin soil formation."},
+  {topic:"succession",q:"The stable endpoint of ecological succession is called the:",choices:["Pioneer community","Intermediate community","Climax community","Disturbance community"],answer:2,explain:"The climax community is the relatively stable assemblage that persists once succession has run its full course."},
+  {topic:"succession",q:"Resistance, resilience, and return time all describe:",choices:["Measures of biodiversity","Aspects of community stability","Stages of succession","Types of species interactions"],answer:1,explain:"These are three ways to measure how a community responds to disturbance: resistance (avoids change), resilience (recovers quickly), return time (how long recovery takes)."},
+  {topic:"evolution",q:"Bipedalism is thought to have evolved primarily because it:",choices:["Made hominins faster than quadrupeds","Provided energy efficiency, better thermoregulation, and freed the hands","Improved climbing in forested environments","Allowed better access to aquatic food sources"],answer:1,explain:"On open savannas, upright walking is more energy-efficient, reduces sun-exposed body surface, and frees the hands for carrying tools, food, and infants."},
+  {topic:"evolution",q:"Which hominin is associated with the first stone tools?",choices:["Australopithecus","Homo sapiens","Homo habilis","Homo erectus"],answer:2,explain:"Homo habilis ('handy man') is linked to the Oldowan stone tool tradition, the oldest known toolkit."},
+  {topic:"evolution",q:"The Out-of-Africa hypothesis states that:",choices:["Humans evolved independently on multiple continents","Modern Homo sapiens originated in Africa and migrated globally","Neanderthals are the direct ancestors of Europeans","All hominins went extinct before Homo sapiens appeared"],answer:1,explain:"Fossil and genetic evidence consistently support a single African origin for modern humans, followed by global dispersal."},
+  {topic:"evolution",q:"Which environmental shift most directly drove early hominin evolution toward bipedalism?",choices:["Rising sea levels","Drying and cooling trends creating African savannas","Increased volcanic eruptions","Mass extinction of large predators"],answer:1,explain:"Climate-driven aridification reduced forests in Africa, opening grasslands that favoured upright, efficient locomotion."},
+  {topic:"evolution",q:"The correct chronological order of major hominin species is:",choices:["Homo sapiens → Homo erectus → Homo habilis → Australopithecus","Homo habilis → Australopithecus → Homo erectus → Homo sapiens","Australopithecus → Homo habilis → Homo erectus → Homo sapiens","Homo erectus → Australopithecus → Homo sapiens → Homo habilis"],answer:2,explain:"Australopithecus (earliest bipedal) → Homo habilis (tools) → Homo erectus (fire, migration) → Homo sapiens (complex culture)."},
+  {topic:"extinction",q:"The Permian mass extinction was the largest, eliminating roughly:",choices:["30% of species","50% of species","70% of species","96% of marine species"],answer:3,explain:"The end-Permian event (~252 Ma) killed an estimated 96% of marine species and 70% of terrestrial vertebrates — easily the worst in the fossil record."},
+  {topic:"extinction",q:"In the HIPPO model, the letters stand for:",choices:["Heat, Invasives, Pollution, Parasites, Overhunting","Habitat loss, Invasive species, Pollution, Population growth, Overexploitation","Humans, Industrialization, Pollution, Predation, Overfishing","Habitat, Isolation, Pesticides, Population, Overgrazing"],answer:1,explain:"HIPPO = Habitat destruction · Invasive species · Pollution · Population growth (human) · Overexploitation — the main anthropogenic extinction drivers."},
+  {topic:"extinction",q:"Background extinction rate refers to:",choices:["The rate caused by human activity","The rate during a mass extinction","The normal baseline rate of species loss over geological time","The extinction rate in isolated island populations only"],answer:2,explain:"Background extinction is the slow, ongoing loss of species that occurs even without a mass extinction event."},
+  {topic:"extinction",q:"The mass extinction that ended non-avian dinosaurs was the:",choices:["Permian extinction","Ordovician extinction","Triassic extinction","Cretaceous-Paleogene extinction"],answer:3,explain:"The K-Pg extinction ~66 Ma was likely triggered by an asteroid impact plus Deccan Traps volcanism, ending the dinosaurs and ~75% of species."},
+  {topic:"extinction",q:"The 6th mass extinction differs from the previous five mainly because it is:",choices:["Slower than all previous extinctions","Caused by a single asteroid","Primarily driven by human activities","Occurring only in marine ecosystems"],answer:2,explain:"For the first time, a mass extinction is primarily anthropogenic — driven by habitat destruction, climate change, overexploitation, and other human pressures."},
+  {topic:"conservation",q:"Conservation biology is best defined as:",choices:["The study of agricultural pest control","A field focused on protecting and restoring biodiversity","The management of game species for hunting","The chemistry of environmental pollutants"],answer:1,explain:"Conservation biology is a mission-oriented discipline that synthesises ecology, genetics, and social science to protect biodiversity and restore ecosystems."},
+  {topic:"conservation",q:"Which of these is a standard conservation strategy?",choices:["Randomly introducing apex predators everywhere","Maximising total NPP through monocultures","Establishing protected areas and wildlife reserves","Removing all non-native species from every ecosystem"],answer:2,explain:"Protected areas (national parks, marine reserves, wildlife corridors) are a cornerstone conservation strategy alongside habitat restoration and sustainable use."},
+];
+
+const FILL = [
+  {topic:"community",q:"The full ecological role a species plays — including its resource use, habitat, and behaviour — is called its _____.",answer:"niche",accept:["niche"]},
+  {topic:"succession",q:"Ecological _____ is the process by which communities change over time.",answer:"succession",accept:["succession"]},
+  {topic:"succession",q:"_____ succession begins on bare rock with no existing soil.",answer:"primary",accept:["primary","primary succession"]},
+  {topic:"evolution",q:"Walking upright on two legs is termed _____.",answer:"bipedalism",accept:["bipedalism","bipedal locomotion","bipedal walking"]},
+  {topic:"evolution",q:"The _____ hypothesis proposes that modern Homo sapiens originated in Africa and spread globally.",answer:"out-of-africa",accept:["out-of-africa","out of africa","african origin","out of africa hypothesis"]},
+  {topic:"extinction",q:"The acronym _____ summarises the main drivers of the 6th mass extinction.",answer:"hippo",accept:["hippo"]},
+  {topic:"extinction",q:"The _____ extinction (~252 Ma) was the largest of the Big 5, killing ~96% of marine species.",answer:"permian",accept:["permian","permian extinction","end-permian"]},
+  {topic:"community",q:"When competing species evolve to use different resources and thereby reduce competition, this is called resource _____.",answer:"partitioning",accept:["partitioning","resource partitioning"]},
+  {topic:"evolution",q:"_____ was the first hominin associated with stone tool use.",answer:"homo habilis",accept:["homo habilis","habilis","h. habilis"]},
+  {topic:"conservation",q:"_____ biology is the field dedicated to protecting and restoring biodiversity.",answer:"conservation",accept:["conservation"]},
+  {topic:"succession",q:"At _____ disturbance levels, the intermediate disturbance hypothesis predicts the highest species diversity.",answer:"moderate",accept:["moderate","intermediate"]},
+  {topic:"evolution",q:"The earliest fully bipedal hominin genus was _____.",answer:"australopithecus",accept:["australopithecus"]},
+];
+
+const MATCH = [
+  {topic:"community",pairs:[
+    {term:"Mutualism",def:"+/+ interaction; both species benefit"},
+    {term:"Commensalism",def:"+/0 interaction; one benefits, other unaffected"},
+    {term:"Competition",def:"-/- interaction; both species are harmed"},
+    {term:"Predation",def:"+/- interaction; predator benefits, prey harmed"},
+  ]},
+  {topic:"succession",pairs:[
+    {term:"Pioneer species",def:"Hardy early colonizers of bare or disturbed habitat"},
+    {term:"Climax community",def:"Stable endpoint of ecological succession"},
+    {term:"Primary succession",def:"Succession starting from bare rock with no soil"},
+    {term:"Secondary succession",def:"Succession on existing soil after a disturbance"},
+  ]},
+  {topic:"evolution",pairs:[
+    {term:"Australopithecus",def:"Earliest bipedal hominin genus"},
+    {term:"Homo habilis",def:"First hominin associated with stone tool use"},
+    {term:"Homo erectus",def:"Used fire and was first to migrate out of Africa"},
+    {term:"Bipedalism",def:"Upright two-legged locomotion; energy-efficient on savannas"},
+  ]},
+  {topic:"extinction",pairs:[
+    {term:"Background extinction",def:"Normal baseline rate of species loss over geological time"},
+    {term:"Permian extinction",def:"Largest mass extinction; ~96% of marine species lost"},
+    {term:"HIPPO",def:"Acronym for the main drivers of the 6th mass extinction"},
+    {term:"K-Pg extinction",def:"Mass extinction event that ended non-avian dinosaurs"},
+  ]},
+  {topic:"conservation",pairs:[
+    {term:"Conservation biology",def:"Field dedicated to protecting and restoring biodiversity"},
+    {term:"Invasive species",def:"The 'I' in HIPPO; disrupt ecosystems after introduction"},
+    {term:"Protected areas",def:"Reserves and parks used as a core conservation strategy"},
+    {term:"Overexploitation",def:"The 'O' in HIPPO; unsustainable harvesting of species"},
+  ]},
+];
+
+// ─── STATE ────────────────────────────────────────────────
+let gameMode = "mcq";
+let selectedTopics = new Set(TOPICS.map(t => t.id));
+let questions = [], qIndex = 0, score = 0;
+let topicRight = {}, topicTotal = {};
+let matchSel = {side:null, idx:null};
+
+// ─── INIT ─────────────────────────────────────────────────
+const topicGrid = document.getElementById("topic-grid");
+TOPICS.forEach(t => {
+  const btn = document.createElement("button");
+  btn.className = "topic-btn selected";
+  btn.textContent = t.label;
+  btn.dataset.id = t.id;
+  btn.onclick = () => {
+    if (selectedTopics.has(t.id)) {
+      if (selectedTopics.size > 1) { selectedTopics.delete(t.id); btn.classList.remove("selected"); }
+    } else { selectedTopics.add(t.id); btn.classList.add("selected"); }
+  };
+  topicGrid.appendChild(btn);
+});
+
+document.querySelectorAll(".mode-card").forEach(card => {
+  card.onclick = () => {
+    document.querySelectorAll(".mode-card").forEach(c => c.classList.remove("selected"));
+    card.classList.add("selected");
+    gameMode = card.dataset.mode;
+  };
+});
+document.getElementById("start-btn").onclick = startGame;
+
+// ─── HELPERS ──────────────────────────────────────────────
+function shuffle(a) { return [...a].sort(() => Math.random() - 0.5); }
+function show(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+function updateHUD() {
+  document.getElementById("q-counter").textContent = `${qIndex+1} / ${questions.length}`;
+  document.getElementById("prog-fill").style.width = `${Math.round((qIndex/questions.length)*100)}%`;
+  document.getElementById("score-pill").textContent = `${score} pts`;
+}
+
+// ─── GAME FLOW ────────────────────────────────────────────
+function startGame() {
+  score = 0; qIndex = 0;
+  TOPICS.forEach(t => { topicRight[t.id]=0; topicTotal[t.id]=0; });
+  if (gameMode==="mcq") questions = shuffle(MCQ.filter(q => selectedTopics.has(q.topic))).slice(0,10);
+  else if (gameMode==="fill") questions = shuffle(FILL.filter(q => selectedTopics.has(q.topic))).slice(0,10);
+  else questions = shuffle(MATCH.filter(q => selectedTopics.has(q.topic))).slice(0,5);
+  if (!questions.length) { alert("No questions for selected topics!"); return; }
+  show("screen-question");
+  render();
+}
+
+function render() {
+  if (qIndex >= questions.length) { showResults(); return; }
+  updateHUD();
+  const q = questions[qIndex];
+  document.getElementById("q-tag").textContent = TOPICS.find(t=>t.id===q.topic)?.label || q.topic;
+  document.getElementById("mcq-zone").style.display = "none";
+  document.getElementById("fill-zone").style.display = "none";
+  document.getElementById("match-zone").style.display = "none";
+  if (gameMode==="mcq") renderMCQ(q);
+  else if (gameMode==="fill") renderFill(q);
+  else renderMatch(q);
+}
+
+// ─── MCQ ──────────────────────────────────────────────────
+function renderMCQ(q) {
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("mcq-zone").style.display = "block";
+  const box = document.getElementById("choices");
+  const fb = document.getElementById("mcq-feedback");
+  const nxt = document.getElementById("mcq-next");
+  box.innerHTML = ""; fb.className="feedback"; nxt.className="next-btn";
+
+  q.choices.forEach((c,i) => {
+    const btn = document.createElement("button");
+    btn.className = "choice-btn"; btn.textContent = c;
+    btn.onclick = () => {
+      box.querySelectorAll(".choice-btn").forEach(b => b.disabled=true);
+      const ok = i===q.answer;
+      btn.classList.add(ok?"correct":"wrong");
+      box.querySelectorAll(".choice-btn")[q.answer].classList.add("correct");
+      if (ok) { score+=10; topicRight[q.topic]++; }
+      topicTotal[q.topic]++;
+      document.getElementById("score-pill").textContent=`${score} pts`;
+      fb.textContent = (ok?"✓ Correct! ":"✗ Not quite. ")+q.explain;
+      fb.className = "feedback show "+(ok?"correct":"wrong");
+      nxt.className = "next-btn show";
+    };
+    box.appendChild(btn);
+  });
+  nxt.onclick = () => { qIndex++; render(); };
+}
+
+// ─── FILL ─────────────────────────────────────────────────
+function renderFill(q) {
+  document.getElementById("q-text").textContent = q.q;
+  document.getElementById("fill-zone").style.display = "block";
+  const inp = document.getElementById("fill-input");
+  const fb = document.getElementById("fill-feedback");
+  const nxt = document.getElementById("fill-next");
+  const chk = document.getElementById("fill-check");
+  inp.value=""; inp.disabled=false; chk.disabled=false;
+  fb.className="feedback"; nxt.className="next-btn";
+
+  function check() {
+    const val = inp.value.trim().toLowerCase();
+    const ok = q.accept.some(a => val===a.toLowerCase());
+    if (ok) { score+=10; topicRight[q.topic]++; }
+    topicTotal[q.topic]++;
+    document.getElementById("score-pill").textContent=`${score} pts`;
+    fb.textContent = ok ? `✓ Correct! The answer is "${q.answer}".` : `✗ Not quite — the answer is "${q.answer}".`;
+    fb.className = "feedback show "+(ok?"correct":"wrong");
+    inp.disabled=true; chk.disabled=true;
+    nxt.className="next-btn show";
+  }
+  chk.onclick = check;
+  inp.onkeydown = e => { if (e.key==="Enter" && !inp.disabled) check(); };
+  nxt.onclick = () => { qIndex++; render(); };
+}
+
+// ─── MATCH ────────────────────────────────────────────────
+function renderMatch(q) {
+  document.getElementById("q-text").textContent = "Match each term to its correct definition.";
+  document.getElementById("match-zone").style.display = "block";
+  const fb = document.getElementById("match-feedback");
+  const nxt = document.getElementById("match-next");
+  const prog = document.getElementById("match-progress");
+  fb.className="feedback"; nxt.className="next-btn";
+  matchSel = {side:null,idx:null};
+
+  const pairs = shuffle([...q.pairs]);
+  const defs = shuffle(pairs.map((p,i) => ({text:p.def, orig:i})));
+
+  const termsEl = document.getElementById("match-terms");
+  const defsEl = document.getElementById("match-defs");
+  termsEl.innerHTML=""; defsEl.innerHTML="";
+  prog.textContent = `0 / ${pairs.length} matched`;
+
+  pairs.forEach((p,i) => {
+    const el = document.createElement("div");
+    el.className="match-item"; el.textContent=p.term; el.dataset.idx=i;
+    el.onclick = () => handleMatch("term",i,pairs,defs,termsEl,defsEl,prog,fb,nxt,q);
+    termsEl.appendChild(el);
+  });
+  defs.forEach((d,i) => {
+    const el = document.createElement("div");
+    el.className="match-item"; el.textContent=d.text; el.dataset.idx=i;
+    el.onclick = () => handleMatch("def",i,pairs,defs,termsEl,defsEl,prog,fb,nxt,q);
+    defsEl.appendChild(el);
+  });
+  nxt.onclick = () => { qIndex++; render(); };
+}
+
+function handleMatch(side,idx,pairs,defs,termsEl,defsEl,prog,fb,nxt,q) {
+  const tEls = termsEl.querySelectorAll(".match-item");
+  const dEls = defsEl.querySelectorAll(".match-item");
+  const el = side==="term" ? tEls[idx] : dEls[idx];
+  if (el.classList.contains("matched-correct") || el.classList.contains("locked")) return;
+
+  if (matchSel.side===null) {
+    matchSel = {side,idx}; el.classList.add("selected");
+  } else if (matchSel.side===side) {
+    (side==="term"?tEls:dEls)[matchSel.idx].classList.remove("selected");
+    matchSel = {side,idx}; el.classList.add("selected");
+  } else {
+    let tIdx = side==="def" ? matchSel.idx : idx;
+    let dIdx = side==="def" ? idx : matchSel.idx;
+    tEls[tIdx].classList.remove("selected");
+    const ok = defs[dIdx].orig===tIdx;
+    tEls[tIdx].classList.add(ok?"matched-correct":"matched-wrong");
+    dEls[dIdx].classList.add(ok?"matched-correct":"matched-wrong");
+    if (!ok) {
+      setTimeout(()=>{
+        tEls[tIdx].classList.remove("matched-wrong");
+        dEls[dIdx].classList.remove("matched-wrong");
+      }, 650);
+    } else {
+      const cnt = termsEl.querySelectorAll(".matched-correct").length;
+      prog.textContent = `${cnt} / ${pairs.length} matched`;
+      if (cnt===pairs.length) {
+        score+=10; topicRight[q.topic]++; topicTotal[q.topic]++;
+        document.getElementById("score-pill").textContent=`${score} pts`;
+        fb.textContent="✓ All matched correctly! +10 points";
+        fb.className="feedback show correct";
+        nxt.className="next-btn show";
+      }
+    }
+    matchSel = {side:null,idx:null};
+  }
+}
+
+// ─── RESULTS ──────────────────────────────────────────────
+function showResults() {
+  document.getElementById("prog-fill").style.width="100%";
+  show("screen-result");
+  const max = questions.length*10;
+  const pct = Math.round((score/max)*100);
+  document.getElementById("res-score").textContent = score;
+  document.getElementById("res-denom").textContent = `out of ${max} points · ${pct}%`;
+  document.getElementById("res-grade").textContent =
+    pct>=90 ? "Outstanding — you've mastered Unit 4! 🌿" :
+    pct>=75 ? "Strong work — a bit more review and you're set." :
+    pct>=55 ? "Getting there — focus on your weak topics below." :
+    "Keep going — every review session counts!";
+
+  const bd = document.getElementById("breakdown"); bd.innerHTML="";
+  TOPICS.filter(t=>selectedTopics.has(t.id) && topicTotal[t.id]>0).forEach(t=>{
+    const p = Math.round((topicRight[t.id]/topicTotal[t.id])*100);
+    const cls = p>=80?"hi":p>=50?"mid":"lo";
+    const div = document.createElement("div"); div.className="breakdown-item";
+    div.innerHTML=`<div class="breakdown-topic">${t.label}</div><div class="breakdown-score ${cls}">${topicRight[t.id]} / ${topicTotal[t.id]} &nbsp;(${p}%)</div>`;
+    bd.appendChild(div);
+  });
+}
+
+function restartGame() { show("screen-start"); }
+</script>
+</body>
+</html>
