@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Unit 4 Biology — Review Game</title>
+<title>BIOL104 Units 1-4 Review Game</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root {
@@ -41,7 +41,6 @@
     padding: 2rem 1rem;
   }
 
-  /* Animated background */
   body::before {
     content: '';
     position: fixed;
@@ -60,12 +59,10 @@
     max-width: 700px;
   }
 
-  /* ── SCREENS ── */
   .screen { display: none; animation: fadeIn 0.3s ease; }
   .screen.active { display: block; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-  /* ── HEADER BADGE ── */
   .eyebrow {
     font-size: 11px;
     font-weight: 600;
@@ -85,7 +82,6 @@
     border-radius: 1px;
   }
 
-  /* ── START SCREEN ── */
   .start-hero { margin-bottom: 2.5rem; }
   .start-title {
     font-family: 'Playfair Display', serif;
@@ -105,7 +101,6 @@
     max-width: 500px;
   }
 
-  /* Mode cards */
   .section-label {
     font-size: 11px;
     font-weight: 600;
@@ -130,7 +125,6 @@
   .mode-name { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
   .mode-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
-  /* Topic pills */
   .topic-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2rem; }
   .topic-btn {
     background: var(--surface);
@@ -147,7 +141,6 @@
   .topic-btn:hover { border-color: var(--border2); color: var(--text); }
   .topic-btn.selected { border-color: var(--green); color: var(--green-text); background: var(--green-dim); }
 
-  /* CTA */
   .cta-btn {
     width: 100%;
     padding: 15px;
@@ -166,7 +159,6 @@
   .cta-btn:active { transform: scale(0.99); }
   .cta-btn:disabled { opacity: 0.35; cursor: default; transform: none; }
 
-  /* ── HUD ── */
   .hud {
     display: flex;
     align-items: center;
@@ -198,7 +190,6 @@
     transition: width 0.4s ease;
   }
 
-  /* ── QUESTION CARD ── */
   .q-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -226,7 +217,6 @@
     color: var(--text);
   }
 
-  /* MCQ */
   .choices { display: grid; gap: 8px; }
   .choice-btn {
     background: var(--surface2);
@@ -247,7 +237,6 @@
   .choice-btn.wrong { background: var(--red-dim); border-color: var(--red); color: var(--red-text); }
   .choice-btn:disabled { cursor: default; }
 
-  /* Feedback */
   .feedback {
     margin-top: 1rem;
     padding: 12px 16px;
@@ -260,7 +249,6 @@
   .feedback.correct { background: var(--green-dim); border: 1px solid rgba(61,220,132,0.3); color: var(--green-text); }
   .feedback.wrong { background: var(--red-dim); border: 1px solid rgba(255,107,107,0.3); color: var(--red-text); }
 
-  /* Fill */
   .fill-input {
     width: 100%;
     padding: 12px 16px;
@@ -290,7 +278,6 @@
   }
   .check-btn:hover:not(:disabled) { background: #222d3a; }
 
-  /* Match */
   .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
   .match-col-label { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
   .match-item {
@@ -313,7 +300,6 @@
   .match-item.locked { cursor: default; opacity: 0.45; }
   .match-progress { font-size: 13px; color: var(--muted); margin-bottom: 1rem; }
 
-  /* Next button */
   .next-btn {
     margin-top: 1rem;
     padding: 10px 22px;
@@ -331,7 +317,6 @@
   .next-btn.show { display: inline-flex; align-items: center; gap: 6px; animation: fadeIn 0.2s ease; }
   .next-btn:hover { border-color: var(--text); color: var(--text); }
 
-  /* ── RESULTS ── */
   .result-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -372,8 +357,8 @@
 
   .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .ghost-btn {
-    padding: 13px;
-    background: var(--surface);
+    padding: 12px;
+    background: transparent;
     border: 1px solid var(--border2);
     border-radius: var(--radius);
     font-size: 14px;
@@ -381,302 +366,294 @@
     color: var(--text);
     cursor: pointer;
     font-family: 'DM Sans', sans-serif;
-    transition: background 0.15s;
+    transition: border-color 0.2s, background 0.2s;
   }
-  .ghost-btn:hover { background: var(--surface2); }
-
-  /* Divider */
-  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
-
-  @media (max-width: 500px) {
-    .start-title { font-size: 30px; }
-    .mode-grid { grid-template-columns: 1fr; }
-    .match-grid { grid-template-columns: 1fr; }
-    .result-actions { grid-template-columns: 1fr; }
-    .breakdown-grid { grid-template-columns: 1fr; }
-    .q-card { padding: 1.5rem 1.25rem; }
-  }
+  .ghost-btn:hover { border-color: var(--text); background: var(--surface2); }
 </style>
 </head>
 <body>
-<div id="app">
 
-  <!-- START -->
+<div id="app">
+  <!-- START SCREEN -->
   <div id="screen-start" class="screen active">
     <div class="start-hero">
-      <div class="eyebrow">Biology · Unit 4</div>
-      <h1 class="start-title">Community, Evolution &amp; Extinction</h1>
-      <p class="start-sub">Test your knowledge across community dynamics, human evolution, and the forces behind extinction. Pick a mode, choose your topics, and go.</p>
+      <div class="eyebrow">🧬 BIOL104</div>
+      <h1 class="start-title">Mastery Review</h1>
+      <p class="start-sub">Test yourself on Units 1–4. Pick your game mode and topics, then go.</p>
     </div>
 
-    <p class="section-label">Game mode</p>
-    <div class="mode-grid">
-      <div class="mode-card selected" data-mode="mcq">
-        <div class="mode-icon">🧠</div>
-        <div class="mode-name">Multiple choice</div>
-        <div class="mode-desc">4 options, instant feedback</div>
-      </div>
-      <div class="mode-card" data-mode="fill">
-        <div class="mode-icon">✏️</div>
-        <div class="mode-name">Fill in blank</div>
-        <div class="mode-desc">Type the missing term</div>
-      </div>
-      <div class="mode-card" data-mode="match">
-        <div class="mode-icon">🔗</div>
-        <div class="mode-name">Match up</div>
-        <div class="mode-desc">Terms to definitions</div>
+    <div>
+      <div class="section-label">Game Mode</div>
+      <div class="mode-grid">
+        <div class="mode-card selected" data-mode="mcq">
+          <div class="mode-icon">🎯</div>
+          <div class="mode-name">Multiple Choice</div>
+          <div class="mode-desc">Pick the right answer</div>
+        </div>
+        <div class="mode-card" data-mode="fill">
+          <div class="mode-icon">✏️</div>
+          <div class="mode-name">Fill the Blank</div>
+          <div class="mode-desc">Type the answer</div>
+        </div>
+        <div class="mode-card" data-mode="match">
+          <div class="mode-icon">🔗</div>
+          <div class="mode-name">Match Terms</div>
+          <div class="mode-desc">Pair terms & defs</div>
+        </div>
       </div>
     </div>
 
-    <p class="section-label">Topics</p>
-    <div class="topic-grid" id="topic-grid"></div>
+    <div>
+      <div class="section-label">Topics</div>
+      <div id="topic-grid" class="topic-grid"></div>
+    </div>
 
-    <div class="divider"></div>
-    <button class="cta-btn" id="start-btn">Start reviewing →</button>
+    <button id="start-btn" class="cta-btn">Start Game</button>
   </div>
 
-  <!-- QUESTION -->
+  <!-- QUESTION SCREEN -->
   <div id="screen-question" class="screen">
     <div class="hud">
-      <span class="hud-pill" id="q-counter">1 / 10</span>
-      <div class="progress-track"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
-      <span class="hud-pill score" id="score-pill">0 pts</span>
+      <div class="hud-pill" id="q-counter">1 / 10</div>
+      <div class="progress-track">
+        <div id="prog-fill" class="progress-fill"></div>
+      </div>
+      <div class="hud-pill score" id="score-pill">0 pts</div>
     </div>
 
     <div class="q-card">
-      <span class="q-topic-tag" id="q-tag">Topic</span>
-      <p class="q-text" id="q-text"></p>
+      <span id="q-tag" class="q-topic-tag">Topic</span>
+      <h2 id="q-text" class="q-text">Question?</h2>
 
       <!-- MCQ -->
       <div id="mcq-zone">
-        <div class="choices" id="choices"></div>
-        <div class="feedback" id="mcq-feedback"></div>
-        <button class="next-btn" id="mcq-next">Next →</button>
+        <div id="choices" class="choices"></div>
+        <div id="mcq-feedback" class="feedback"></div>
+        <button id="mcq-next" class="next-btn">Next →</button>
       </div>
 
       <!-- FILL -->
-      <div id="fill-zone" style="display:none">
-        <input class="fill-input" id="fill-input" placeholder="Your answer…" autocomplete="off" spellcheck="false" />
-        <button class="check-btn" id="fill-check">Check answer</button>
-        <div class="feedback" id="fill-feedback"></div>
-        <button class="next-btn" id="fill-next">Next →</button>
+      <div id="fill-zone">
+        <input id="fill-input" class="fill-input" type="text" placeholder="Type your answer..." />
+        <button id="fill-check" class="check-btn">Check</button>
+        <div id="fill-feedback" class="feedback"></div>
+        <button id="fill-next" class="next-btn">Next →</button>
       </div>
 
       <!-- MATCH -->
-      <div id="match-zone" style="display:none">
-        <p class="match-progress" id="match-progress">0 / 4 matched</p>
+      <div id="match-zone">
         <div class="match-grid">
           <div>
-            <p class="match-col-label">Term</p>
+            <div class="match-col-label">Terms</div>
             <div id="match-terms"></div>
           </div>
           <div>
-            <p class="match-col-label">Definition</p>
+            <div class="match-col-label">Definitions</div>
             <div id="match-defs"></div>
           </div>
         </div>
-        <div class="feedback" id="match-feedback"></div>
-        <button class="next-btn" id="match-next">Next →</button>
+        <div id="match-progress" class="match-progress">0 / 4 matched</div>
+        <div id="match-feedback" class="feedback"></div>
+        <button id="match-next" class="next-btn">Next →</button>
       </div>
     </div>
   </div>
 
-  <!-- RESULTS -->
+  <!-- RESULTS SCREEN -->
   <div id="screen-result" class="screen">
-    <div class="eyebrow">Results</div>
     <div class="result-card">
       <div class="result-score" id="res-score">0</div>
-      <div class="result-denom" id="res-denom">out of 100 points</div>
-      <div class="result-grade" id="res-grade"></div>
+      <div class="result-denom" id="res-denom">out of 100 points · 0%</div>
+      <div class="result-grade" id="res-grade">Reviewing...</div>
     </div>
 
-    <p class="section-label">Topic breakdown</p>
-    <div class="breakdown-grid" id="breakdown"></div>
+    <div style="margin-bottom: 1.5rem;">
+      <div class="section-label">Topic Breakdown</div>
+      <div id="breakdown" class="breakdown-grid"></div>
+    </div>
 
     <div class="result-actions">
-      <button class="ghost-btn" onclick="restartGame()">← Play again</button>
-      <button class="cta-btn" style="font-size:14px" onclick="window.print()">Save results</button>
+      <button class="ghost-btn" onclick="restartGame()">← Back</button>
+      <button class="ghost-btn" onclick="location.reload()">New Game</button>
     </div>
   </div>
-
 </div>
 
 <script>
+// ─── TOPICS ───────────────────────────────────────────────
 const TOPICS = [
-  { id:"community",   label:"Community dynamics" },
-  { id:"succession",  label:"Succession" },
-  { id:"evolution",   label:"Human evolution" },
-  { id:"extinction",  label:"Extinctions & HIPPO" },
-  { id:"conservation",label:"Conservation" },
+  {id:"scientific-method",label:"Scientific Method"},
+  {id:"biodiversity",label:"Biodiversity"},
+  {id:"ecosystems",label:"Ecosystems"},
+  {id:"evolution",label:"Evolution"},
+  {id:"population",label:"Population Growth"},
+  {id:"community",label:"Community Ecology"},
+  {id:"succession",label:"Succession"},
+  {id:"human-evolution",label:"Human Evolution"},
+  {id:"extinction",label:"Extinctions"},
+  {id:"conservation",label:"Conservation"},
 ];
 
+// ─── QUESTIONS ────────────────────────────────────────────
 const MCQ = [
-  // ── COMMUNITY DYNAMICS ──
-  {topic:"community",q:"Which type of species interaction benefits BOTH organisms involved?",choices:["Competition","Predation","Mutualism","Commensalism"],answer:2,explain:"Mutualism (+/+) benefits both species, e.g. clownfish and sea anemones, or mycorrhizal fungi and plant roots."},
-  {topic:"community",q:"The competitive exclusion principle states that:",choices:["Two species can share the exact same niche forever","Two species cannot occupy the exact same niche long-term","Predators always outcompete prey","Species with more resources always survive"],answer:1,explain:"Long-term coexistence on identical resources is impossible — one competitor will be excluded or forced to specialise."},
-  {topic:"community",q:"Resource partitioning allows species to coexist by:",choices:["Eliminating the weaker competitor","Evolving to use different resources or parts of a habitat","Increasing the habitat's carrying capacity","Reducing predation on both species"],answer:1,explain:"By differentiating their niches (different food sizes, times of day, habitat zones), species reduce direct competition enough to coexist."},
-  {topic:"community",q:"Which interaction has the sign (+/−)?",choices:["Mutualism","Commensalism","Competition","Predation"],answer:3,explain:"Predation and herbivory are both (+/−): the consumer benefits while the prey/plant is harmed."},
-  {topic:"community",q:"A species' niche includes:",choices:["Only its diet","Only its physical habitat","Its resource use, habitat, behaviour, and role in the ecosystem","Only its interactions with predators"],answer:2,explain:"The niche is the full ecological role: what a species eats, where it lives, how it behaves, and how it interacts with other species."},
-  {topic:"community",q:"Commensalism is correctly described as:",choices:["Both species harmed","+/+ both benefit","One species benefits; the other is unaffected","One species benefits; the other is harmed"],answer:2,explain:"Commensalism (+/0): one species gains (e.g. barnacles on a whale), while the host is neither helped nor harmed."},
-  {topic:"community",q:"Which of the following is the best example of mutualism?",choices:["A tick feeding on a deer","A barnacle attached to a whale hull","Mycorrhizal fungi exchanging nutrients with plant roots","A lion hunting a zebra"],answer:2,explain:"Mycorrhizal fungi get carbohydrates from the plant while supplying the plant with water and minerals — both benefit."},
-  {topic:"community",q:"Herbivory is classified as which type of interaction?",choices:["+/+","+/−","−/−","+/0"],answer:1,explain:"Herbivory is (+/−): the herbivore gains nutrition while the plant is damaged. It mirrors predation in sign."},
-  {topic:"community",q:"Two warbler species forage at different heights in the same spruce tree. This is an example of:",choices:["Competitive exclusion","Mutualism","Resource partitioning","Commensalism"],answer:2,explain:"MacArthur's warblers are the classic textbook case: different foraging zones reduce direct competition and permit coexistence."},
-  {topic:"community",q:"A community's species diversity is determined by:",choices:["Only the number of species present","Only the physical environment","Species richness AND the relative abundance of those species","Only predator–prey relationships"],answer:2,explain:"Diversity encompasses both richness (how many species) and evenness (how equally abundant they are)."},
-  {topic:"community",q:"Which statement about competition is correct?",choices:["Competition always leads to one species going extinct","Competition can drive resource partitioning and niche differentiation","Competition is always interspecific (between different species)","Competition only occurs among plants"],answer:1,explain:"Competition can drive evolutionary divergence — species evolve to use different resources, reducing overlap and allowing coexistence."},
-  {topic:"community",q:"A keystone species is one that:",choices:["Is the most abundant species in a community","Has a disproportionately large effect on community structure relative to its biomass","Only interacts with one other species","Is always a top predator"],answer:1,explain:"Keystone species have outsized ecological roles — their removal dramatically restructures the community even if they are not the most numerous."},
+  // UNIT 1: Scientific Method & Biodiversity
+  {topic:"scientific-method",q:"A testable hypothesis must be:",choices:["A question that cannot be answered","A statement that can be proven false through experimentation","An observation that is always true","A personal belief"],answer:1,explain:"A testable hypothesis must be falsifiable — capable of being disproven by evidence. This is what makes it scientific."},
+  {topic:"scientific-method",q:"The independent variable in an experiment is:",choices:["What the researcher measures","What the researcher changes or manipulates","The control group","A variable that never changes"],answer:1,explain:"The independent variable is what the experimenter deliberately changes to test its effect on the dependent variable."},
+  {topic:"scientific-method",q:"A control group in an experiment serves to:",choices:["Increase the sample size","Provide a baseline for comparison with the experimental group","Prove the hypothesis is correct","Eliminate confounding variables completely"],answer:1,explain:"The control group receives no treatment or a standard treatment, allowing you to isolate the effect of the independent variable by comparison."},
+  {topic:"scientific-method",q:"Confounding factors are problematic in experiments because they:",choices:["Make the experiment too expensive","Could produce the observed effect instead of the independent variable","Are always present in nature","Increase statistical power"],answer:1,explain:"Confounding factors are variables other than the independent variable that could affect the outcome, making it impossible to determine cause."},
+  {topic:"scientific-method",q:"Replication in scientific studies is important to:",choices:["Prove a hypothesis is absolutely true","Confirm that results are reproducible and reduce the impact of random variation","Make an experiment more complex","Test multiple hypotheses at once"],answer:1,explain:"Replication — repeating the experiment multiple times — confirms results are reliable and not due to chance or a single measurement error."},
+  {topic:"scientific-method",q:"Sample bias occurs when:",choices:["A sample is too large","A sample is not representative of the population being studied","Researchers use a control group","The independent variable is well-defined"],answer:1,explain:"Sample bias means your sample systematically differs from the overall population, leading to results that don't generalise."},
 
-  // ── SUCCESSION ──
-  {topic:"succession",q:"Primary succession begins on:",choices:["A recently burned forest","Bare rock or substrate with no existing soil","A logged hillside","Abandoned farmland"],answer:1,explain:"Primary succession starts from zero — bare rock, newly cooled lava, or a recently deglaciated landscape with no soil or seed bank."},
-  {topic:"succession",q:"According to the intermediate disturbance hypothesis, species diversity peaks at:",choices:["Very high disturbance","Very low disturbance","Moderate disturbance","Zero disturbance"],answer:2,explain:"Moderate disturbance prevents competitive exclusion while still allowing recolonization — producing the highest coexistence of early- and late-successional species."},
-  {topic:"succession",q:"Which best describes a pioneer species?",choices:["Slow-growing canopy tree dominating the climax community","Hardy colonizer of bare or severely disturbed habitats","Top predator controlling population sizes","Species requiring mature forest soil to germinate"],answer:1,explain:"Pioneer species (lichens, mosses, certain grasses) tolerate harsh, nutrient-poor conditions and begin soil formation."},
-  {topic:"succession",q:"The stable endpoint of ecological succession is called the:",choices:["Pioneer community","Intermediate community","Climax community","Disturbance community"],answer:2,explain:"The climax community is the relatively stable assemblage that persists once succession has run its full course."},
-  {topic:"succession",q:"Resistance, resilience, and return time all describe:",choices:["Measures of biodiversity","Aspects of community stability","Stages of succession","Types of species interactions"],answer:1,explain:"These are three ways to measure how a community responds to disturbance: resistance (avoids change), resilience (recovers quickly), return time (how long recovery takes)."},
-  {topic:"succession",q:"After a glacier retreats and exposes bare rock, which organisms typically colonize first?",choices:["Oak trees","Grasses and shrubs","Lichens and mosses","Ferns and conifers"],answer:2,explain:"Lichens and mosses are pioneer species — they tolerate nutrient-poor rock, begin weathering it, and produce the first thin organic layer."},
-  {topic:"succession",q:"Secondary succession occurs after:",choices:["A lava flow covers virgin land","Glacial retreat exposes bedrock","A disturbance that removes vegetation but leaves soil intact","The formation of a new volcanic island"],answer:2,explain:"Because secondary succession starts with existing soil and often a seed bank, it proceeds faster than primary succession."},
-  {topic:"succession",q:"The facilitation model of succession proposes that:",choices:["Each species inhibits the next from establishing","Species establish independently of one another","Early species modify the environment in ways that benefit later species","Disturbance is required for succession to proceed"],answer:2,explain:"Facilitation: pioneer species improve conditions (add organic matter, fix nitrogen) that then allow later, more demanding species to colonize."},
-  {topic:"succession",q:"The inhibition model of succession proposes that:",choices:["Early species facilitate the arrival of late species","Any established species resists replacement by other species","Disturbance accelerates succession","Species are tolerant of each other's presence"],answer:1,explain:"In the inhibition model, established species hold their ground and resist invasion — succession only advances when they die or are disturbed."},
-  {topic:"succession",q:"The tolerance model of succession proposes that:",choices:["Early species actively inhibit later ones","Species can establish at any time but late-successional species are competitively superior","Facilitation drives all successional change","Disturbance is the only driver of community change"],answer:1,explain:"In the tolerance model, species can arrive at any time, but late-successional species eventually dominate because they are better competitors."},
-  {topic:"succession",q:"A community with HIGH resistance to disturbance:",choices:["Returns quickly to its original state after disturbance","Changes very little when a disturbance occurs","Has a short return time","Has many pioneer species"],answer:1,explain:"Resistance = the ability to avoid being changed in the first place. A resistant community shows little deflection when disturbed."},
-  {topic:"succession",q:"Which scenario best illustrates secondary succession?",choices:["Lichens colonizing fresh lava","Forest regrowth on an abandoned agricultural field","Plants establishing on a newly formed volcanic island","Mosses growing on newly exposed glacial rock"],answer:1,explain:"Abandoned farmland retains soil and often seeds — classic secondary succession. The other scenarios start from scratch (primary succession)."},
+  {topic:"biodiversity",q:"Biodiversity can be measured at all of the following levels EXCEPT:",choices:["Genetic diversity within a species","Species diversity in a community","Ecosystem diversity across a region","Individual organism size"],answer:3,explain:"Biodiversity operates at genetic, species, and ecosystem levels. Individual organism size is not a level of biodiversity."},
+  {topic:"biodiversity",q:"The Shannon Index (H') quantifies:",choices:["The total number of species in an ecosystem","Both species richness and evenness in a community","The rate at which new species evolve","How fast ecosystems recover from disturbance"],answer:1,explain:"Shannon Index combines richness (number of species) and evenness (how equally abundant they are) into a single diversity value."},
+  {topic:"biodiversity",q:"A rarefaction plot is used to:",choices:["Compare expected vs. observed species richness at equal sample sizes","Measure the abundance of a single species over time","Predict future extinction rates","Map the geographic range of species"],answer:0,explain:"Rarefaction plots account for sampling effort, allowing fair comparison of diversity between communities sampled at different intensities."},
+  {topic:"biodiversity",q:"Which sampling method is most useful when organisms are widely dispersed and difficult to locate?",choices:["Quadrats","Transect walks","Mark-recapture","Random quadrat placement"],answer:2,explain:"Mark-recapture estimates population size by capturing, marking, releasing, then recapturing — ideal for mobile organisms spread across an area."},
 
-  // ── HUMAN EVOLUTION ──
-  {topic:"evolution",q:"Bipedalism is thought to have evolved primarily because it:",choices:["Made hominins faster than quadrupeds","Provided energy efficiency, better thermoregulation, and freed the hands","Improved climbing in forested environments","Allowed better access to aquatic food sources"],answer:1,explain:"On open savannas, upright walking is more energy-efficient, reduces sun-exposed body surface, and frees the hands for carrying tools, food, and infants."},
-  {topic:"evolution",q:"Which hominin is associated with the first stone tools?",choices:["Australopithecus","Homo sapiens","Homo habilis","Homo erectus"],answer:2,explain:"Homo habilis ('handy man') is linked to the Oldowan stone tool tradition, the oldest known toolkit."},
-  {topic:"evolution",q:"The Out-of-Africa hypothesis states that:",choices:["Humans evolved independently on multiple continents","Modern Homo sapiens originated in Africa and migrated globally","Neanderthals are the direct ancestors of Europeans","All hominins went extinct before Homo sapiens appeared"],answer:1,explain:"Fossil and genetic evidence consistently support a single African origin for modern humans, followed by global dispersal."},
-  {topic:"evolution",q:"Which environmental shift most directly drove early hominin evolution toward bipedalism?",choices:["Rising sea levels","Drying and cooling trends creating African savannas","Increased volcanic eruptions","Mass extinction of large predators"],answer:1,explain:"Climate-driven aridification reduced forests in Africa, opening grasslands that favoured upright, efficient locomotion."},
-  {topic:"evolution",q:"The correct chronological order of major hominin species is:",choices:["Homo sapiens → Homo erectus → Homo habilis → Australopithecus","Homo habilis → Australopithecus → Homo erectus → Homo sapiens","Australopithecus → Homo habilis → Homo erectus → Homo sapiens","Homo erectus → Australopithecus → Homo sapiens → Homo habilis"],answer:2,explain:"Australopithecus (earliest bipedal) → Homo habilis (tools) → Homo erectus (fire, migration) → Homo sapiens (complex culture)."},
-  {topic:"evolution",q:"Which hominin was the first to use fire and migrate out of Africa?",choices:["Australopithecus","Homo habilis","Homo neanderthalensis","Homo erectus"],answer:3,explain:"Homo erectus mastered fire use and spread from Africa into Europe and Asia — the first hominin to achieve intercontinental migration."},
-  {topic:"evolution",q:"Neanderthals and modern humans are thought to have:",choices:["Never been in contact","Interbred, leaving genetic traces in non-African modern humans","Evolved on entirely separate continents","Been the same species"],answer:1,explain:"Genomic studies show that non-African people carry 1–4% Neanderthal DNA, evidence of interbreeding when the two populations overlapped."},
-  {topic:"evolution",q:"Which primate trait is shared by all members of the order Primates?",choices:["Bipedal locomotion","Grasping hands and forward-facing eyes","Loss of the tail","Very large brain relative to body size"],answer:1,explain:"Grasping hands (for tree life) and forward-facing eyes (for depth perception) are ancestral primate traits present across the order."},
-  {topic:"evolution",q:"'Morphological innovation' in the context of human evolution refers to:",choices:["The spread of humans to new geographic regions","New physical traits (e.g. larger brains, bipedal skeleton) that opened new ecological possibilities","The use of symbolic language","Changes in social group size"],answer:1,explain:"Morphological innovations — upright posture, enlarged brain, precision grip — are key anatomical changes that enabled new behaviours and lifestyles."},
-  {topic:"evolution",q:"Homo sapiens is described as 'the only survivor of an adaptive radiation of hominids.' This means:",choices:["Homo sapiens evolved without any ancestral species","Many hominin species arose over 4–5 million years, but only Homo sapiens survives today","All hominins migrated out of Africa simultaneously","Homo sapiens evolved directly from chimpanzees"],answer:1,explain:"An adaptive radiation of hominids produced Australopithecus, Homo habilis, H. erectus, Neanderthals, and others — all now extinct except us."},
-  {topic:"evolution",q:"Increased brain size in the hominin lineage correlates with:",choices:["Decreased social complexity","More complex tools and cultural behaviour","Reduced dietary breadth","Slower reproductive rates exclusively"],answer:1,explain:"Expanding brain size (encephalization) tracks directly with increasingly sophisticated tools, social structures, language, and symbolic behaviour."},
-  {topic:"evolution",q:"Which line of evidence most directly supports the Out-of-Africa model?",choices:["The fossil record shows no hominins outside Africa","Mitochondrial DNA diversity is highest in African populations","Modern humans in Europe are taller than African populations","All ancient stone tools are found only in Africa"],answer:1,explain:"Higher mtDNA diversity in African populations indicates a longer evolutionary history there — consistent with an African origin and subsequent population bottleneck during migration."},
+  // UNIT 1: Ecosystems & Energy Flow
+  {topic:"ecosystems",q:"Gross Primary Productivity (GPP) minus plant respiration equals:",choices:["Net Primary Productivity","Secondary Productivity","Consumer biomass","Heterotrophic respiration"],answer:0,explain:"NPP = GPP − plant respiration. NPP is the energy available to consumers; GPP is total energy fixed by photosynthesis."},
+  {topic:"ecosystems",q:"Which statement about energy flow in ecosystems is correct?",choices:["Energy cycles between organisms and the environment","Energy flows in one direction: sunlight → producers → consumers → decomposers","All energy is conserved in the ecosystem","Energy increases at each trophic level"],answer:1,explain:"Energy enters as sunlight, flows through the food chain, and is lost as heat at each step. It does not cycle — it flows one-way."},
+  {topic:"ecosystems",q:"The tilt of Earth's axis causes:",choices:["Extinction of polar species","Seasons in both hemispheres","Uniform global temperature","Ocean currents to stop seasonally"],answer:1,explain:"Earth's axial tilt (23.5°) means each hemisphere receives varying solar energy throughout the year, creating seasons."},
+  {topic:"ecosystems",q:"Atmospheric circulation patterns are driven primarily by:",choices:["Human pollution","Unequal solar heating of the Earth's surface","Ocean salinity","The rotation of the moon"],answer:1,explain:"Differential heating creates pressure gradients that drive wind patterns: warm air rises at equator, sinks at poles, returns as trade winds."},
+  {topic:"ecosystems",q:"CO₂ emissions spike during daytime in the atmosphere primarily due to:",choices:["Increased photosynthesis","Increased respiration by all organisms","Decomposition of dead matter","Volcanic activity"],answer:1,explain:"On a diurnal (daily) scale, respiration continues 24/7 while photosynthesis only occurs during daylight, so daytime CO₂ comes from background respiration."},
 
-  // ── EXTINCTIONS ──
-  {topic:"extinction",q:"The Permian mass extinction was the largest, eliminating roughly:",choices:["30% of species","50% of species","70% of species","96% of marine species"],answer:3,explain:"The end-Permian event (~252 Ma) killed an estimated 96% of marine species and 70% of terrestrial vertebrates — easily the worst in the fossil record."},
+  // UNIT 1: Nutrient Cycling
+  {topic:"ecosystems",q:"Nutrient cycling differs from energy flow because nutrients:",choices:["Are used only by producers","Cycle between organisms and the environment","Flow in one direction only","Are created by photosynthesis"],answer:1,explain:"Unlike energy (one-way flow), nutrients cycle: they're used by organisms, released to the soil/water/air, and taken up again."},
+  {topic:"ecosystems",q:"Nitrogen fixation converts:",choices:["N₂ gas into ammonia and other usable forms","Organic nitrogen back to N₂","Nitrate into nitrite","Ammonia into proteins"],answer:0,explain:"Nitrogen fixation (by bacteria) converts atmospheric N₂ into NH₃ and related compounds that plants can absorb."},
+  {topic:"ecosystems",q:"Eutrophication results from:",choices:["Excessive nutrient inputs causing algal blooms and dead zones","Normal cycling of nitrogen and phosphorus","Volcanic eruptions releasing nutrients","Climate change alone"],answer:0,explain:"Eutrophication: excess nutrients (especially N and P) fuel algal blooms. When algae die, decomposition consumes O₂, creating hypoxic dead zones."},
+  {topic:"ecosystems",q:"Which process returns nitrogen from organisms to the atmosphere?",choices:["Nitrification","Denitrification","Nitrogen fixation","Ammonification"],answer:1,explain:"Denitrification: soil bacteria convert nitrate back to N₂, returning nitrogen to the atmosphere."},
+
+  // UNIT 2: Evolution & Natural Selection
+  {topic:"evolution",q:"The theory of evolution by natural selection requires:",choices:["Inheritance of traits","Variation in populations","Differential reproductive success","All of the above"],answer:3,explain:"Evolution needs variation (genetic differences), inheritance (traits pass to offspring), and selection (some variants have higher fitness)."},
+  {topic:"evolution",q:"Mutations are the ultimate source of genetic variation because:",choices:["They are the only way new alleles arise","They are always beneficial","They occur in response to environmental change","They are directed by natural selection"],answer:0,explain:"Mutations create new alleles. Without mutation, there would be no new variation for selection to act upon."},
+  {topic:"evolution",q:"Hardy-Weinberg equilibrium assumes all of the following EXCEPT:",choices:["Random mating","No mutations","Natural selection","No migration"],answer:2,explain:"HW equilibrium assumes NO mutation, NO selection, random mating, no migration, and large population size. Selection VIOLATES HW equilibrium."},
+  {topic:"evolution",q:"If allele frequency is: p(A) = 0.6 and q(a) = 0.4, then expected genotype frequency for Aa is:",choices:["0.36","0.48","0.16","0.24"],answer:1,explain:"Using HW: freq(Aa) = 2pq = 2(0.6)(0.4) = 0.48 or 48%."},
+  {topic:"evolution",q:"Sexual selection can lead to speciation because:",choices:["Mating preferences evolve and isolate populations reproductively","Females always prefer the same male traits","Males and females evolve at different rates","Population size increases"],answer:0,explain:"If populations evolve different mating preferences, they become reproductively isolated and diverge into separate species."},
+
+  // UNIT 2: Phylogenetics
+  {topic:"evolution",q:"A phylogenetic tree branch point (node) represents:",choices:["The point where a species goes extinct","A common ancestor of the lineages diverging from that point","A mutation in a gene","The most recent species to evolve"],answer:1,explain:"Each branching point represents a speciation event — an ancestor splits into two descendant lineages."},
+  {topic:"evolution",q:"Parsimony in evolutionary biology means:",choices:["All species are related equally","The simplest explanation requiring the fewest evolutionary steps is preferred","Evolution is slow and steady","Complex traits are always primitive"],answer:1,explain:"Principle of parsimony: favour the hypothesis requiring fewest evolutionary changes. Fewer ad-hoc assumptions = better explanation."},
+
+  // UNIT 3: Population Dynamics
+  {topic:"population",q:"The logistic growth model assumes that:",choices:["Resources are unlimited","Population growth slows as it approaches carrying capacity","Populations always grow exponentially","Death rate is constant"],answer:1,explain:"Logistic growth: population grows slowly at first, then faster (S-curve). As population nears carrying capacity (K), growth slows."},
+  {topic:"population",q:"Carrying capacity (K) is defined as:",choices:["The initial population size","The maximum population size an environment can sustain","The intrinsic rate of increase","The birth rate minus death rate"],answer:1,explain:"K is the population size at equilibrium where resources limit further growth — population stabilises here."},
+  {topic:"population",q:"Density-dependent factors regulating population growth include:",choices:["Asteroid impacts","Disease spread among crowded individuals","Solar radiation","Volcanic eruptions"],answer:1,explain:"Density-dependent factors (disease, parasites, intraspecific competition) increase in impact as population density rises."},
+  {topic:"population",q:"In an SIR (Susceptible-Infected-Recovered) epidemic model, R₀ (basic reproduction number) represents:",choices:["How long infections last","The number of people one infected person infects on average","The recovery rate","The total population size"],answer:1,explain:"R₀ = average number of people infected by one case in a fully susceptible population. R₀ > 1 means disease spreads; R₀ < 1 means it dies out."},
+  {topic:"population",q:"'Flattening the curve' during a pandemic refers to:",choices:["Reducing the peak number of infections to spread them over time","Stopping the disease entirely","Vaccinating everyone immediately","Increasing hospital capacity only"],answer:0,explain:"Flattening the curve: reducing transmission so fewer people are infected at once, allowing healthcare systems to cope."},
+
+  // UNIT 3: Community Ecology
+  {topic:"community",q:"A keystone species is one whose impact on the community is:",choices:["Proportional to its biomass","Far greater than its biomass would suggest","Negligible","Equal to its trophic level's energy input"],answer:1,explain:"Keystone species (e.g. sea otters, wolves) disproportionately affect community structure despite being relatively rare."},
+  {topic:"community",q:"A trophic cascade occurs when:",choices:["Energy flows between trophic levels","Removal of a top predator indirectly affects multiple lower levels","Herbivores become carnivores","Nutrients cycle upward"],answer:1,explain:"Trophic cascade: top predators → herbivores → plants. Remove predators → herbivore population explodes → plants decline."},
+  {topic:"community",q:"The number of species on an island is predicted to depend on:",choices:["Island area only","Distance from mainland only","Both area and isolation from a source population","Climate zone exclusively"],answer:2,explain:"Island biogeography: species richness ∝ island area and ∝ proximity to mainland. Large, close islands have more species."},
+
+  // UNIT 3: Biogeography
+  {topic:"succession",q:"The biodiversity gradient shows that species richness is highest in:",choices:["Polar regions","Temperate forests","Tropical regions","Deep ocean trenches"],answer:2,explain:"Tropics have the highest biodiversity due to high energy input, stable climate, and longer evolutionary time since glaciation."},
+  {topic:"succession",q:"Why might tropical rainforests have higher biodiversity than temperate forests?",choices:["More rainfall only","High temperature only","Year-round growing season, high productivity, evolutionary time, and specialization","Larger trees grow only in tropics"],answer:2,explain:"Tropical advantage: consistent energy input (growing season year-round), high productivity, stable climate, more evolutionary time to speciate."},
+
+  // UNIT 4: Human Evolution
+  {topic:"human-evolution",q:"Bipedalism is thought to have evolved primarily because it:",choices:["Made hominins faster than quadrupeds","Provided energy efficiency, better thermoregulation, and freed the hands","Improved climbing in forested environments","Allowed better access to aquatic food sources"],answer:1,explain:"On open savannas, upright walking is more energy-efficient, reduces sun-exposed body surface, and frees the hands for carrying tools, food, and infants."},
+  {topic:"human-evolution",q:"Which hominin is associated with the first stone tools?",choices:["Australopithecus","Homo sapiens","Homo habilis","Homo erectus"],answer:2,explain:"Homo habilis ('handy man') is linked to the Oldowan stone tool tradition, the oldest known toolkit."},
+  {topic:"human-evolution",q:"The Out-of-Africa hypothesis states that:",choices:["Humans evolved independently on multiple continents","Modern Homo sapiens originated in Africa and migrated globally","Neanderthals are the direct ancestors of Europeans","All hominins went extinct before Homo sapiens appeared"],answer:1,explain:"Fossil and genetic evidence consistently support a single African origin for modern humans, followed by global dispersal."},
+  {topic:"human-evolution",q:"Which hominin was the first to use fire and migrate out of Africa?",choices:["Australopithecus","Homo habilis","Homo neanderthalensis","Homo erectus"],answer:3,explain:"Homo erectus mastered fire use and spread from Africa into Europe and Asia — the first hominin to achieve intercontinental migration."},
+  {topic:"human-evolution",q:"Neanderthals and modern humans are thought to have:",choices:["Never been in contact","Interbred, leaving genetic traces in non-African modern humans","Evolved on entirely separate continents","Been the same species"],answer:1,explain:"Genomic studies show that non-African people carry 1–4% Neanderthal DNA, evidence of interbreeding when the two populations overlapped."},
+
+  // UNIT 4: Extinctions
+  {topic:"extinction",q:"The Permian mass extinction eliminated roughly:",choices:["30% of species","50% of species","70% of species","96% of marine species"],answer:3,explain:"The end-Permian event (~252 Ma) killed an estimated 96% of marine species and 70% of terrestrial vertebrates — easily the worst in the fossil record."},
   {topic:"extinction",q:"In the HIPPO model, the letters stand for:",choices:["Heat, Invasives, Pollution, Parasites, Overhunting","Habitat loss, Invasive species, Pollution, Population growth, Overexploitation","Humans, Industrialization, Pollution, Predation, Overfishing","Habitat, Isolation, Pesticides, Population, Overgrazing"],answer:1,explain:"HIPPO = Habitat destruction · Invasive species · Pollution · Population growth (human) · Overexploitation — the main anthropogenic extinction drivers."},
-  {topic:"extinction",q:"Background extinction rate refers to:",choices:["The rate caused by human activity","The rate during a mass extinction","The normal baseline rate of species loss over geological time","The extinction rate in isolated island populations only"],answer:2,explain:"Background extinction is the slow, ongoing loss of species that occurs even without a mass extinction event."},
-  {topic:"extinction",q:"The mass extinction that ended non-avian dinosaurs was the:",choices:["Permian extinction","Ordovician extinction","Triassic extinction","Cretaceous-Paleogene extinction"],answer:3,explain:"The K-Pg extinction ~66 Ma was likely triggered by an asteroid impact plus Deccan Traps volcanism, ending the dinosaurs and ~75% of species."},
   {topic:"extinction",q:"The 6th mass extinction differs from the previous five mainly because it is:",choices:["Slower than all previous extinctions","Caused by a single asteroid","Primarily driven by human activities","Occurring only in marine ecosystems"],answer:2,explain:"For the first time, a mass extinction is primarily anthropogenic — driven by habitat destruction, climate change, overexploitation, and other human pressures."},
   {topic:"extinction",q:"Which of the Big 5 mass extinctions is thought to have been caused largely by an asteroid impact?",choices:["Ordovician","Permian","Triassic","Cretaceous-Paleogene"],answer:3,explain:"The Chicxulub impactor (~66 Ma) is strongly linked to the K-Pg extinction. The other Big 5 events have different primary causes."},
-  {topic:"extinction",q:"Following the K-Pg mass extinction, which group diversified explosively to fill vacated ecological niches?",choices:["Reptiles","Amphibians","Mammals","Fishes"],answer:2,explain:"With non-avian dinosaurs gone, mammals underwent a spectacular adaptive radiation in the Paleogene, diversifying into nearly all major modern groups."},
-  {topic:"extinction",q:"Climate change accelerates extinction risk primarily by:",choices:["Directly killing all individuals of affected species","Altering habitats faster than many species can adapt or migrate","Increasing competition among introduced species","Reducing predation pressure"],answer:1,explain:"Rapid climate shifts compress the time available for evolutionary adaptation or range shifts, leaving species stranded in deteriorating habitats."},
-  {topic:"extinction",q:"Which of the following is the SINGLE greatest driver of current species extinctions?",choices:["Invasive species","Pollution","Habitat destruction","Overexploitation"],answer:2,explain:"Habitat destruction — deforestation, wetland drainage, urban sprawl — is consistently ranked as the leading cause of current biodiversity loss."},
-  {topic:"extinction",q:"The Ordovician mass extinction (~443 Ma) is thought to have been triggered primarily by:",choices:["A large asteroid impact","Glaciation and sea-level fall","Massive volcanic eruptions","An ocean anoxia event alone"],answer:1,explain:"The Ordovician extinction is linked to a brief but severe glaciation that lowered sea levels and cooled shallow marine environments where most animal life existed."},
-  {topic:"extinction",q:"Current species extinction rates are estimated to be how many times above background levels?",choices:["Same as background","2–5 times higher","10–100 times higher","1,000–10,000 times higher"],answer:3,explain:"Studies estimate current rates are 100–1,000× (some say up to 10,000×) the background rate — a hallmark of a mass extinction in progress."},
-  {topic:"extinction",q:"Which statement about invasive species is correct?",choices:["They only affect islands, not continents","They can outcompete native species and alter entire ecosystems","They always go extinct quickly in new environments","They are beneficial because they increase biodiversity"],answer:1,explain:"Invasive species often lack natural predators in new environments, allowing them to outcompete natives, alter food webs, and reduce local biodiversity."},
+  {topic:"extinction",q:"Current species extinction rates are estimated to be how many times above background levels?",choices:["Same as background","2–5 times higher","10–100 times higher","100–1,000 times higher"],answer:3,explain:"Studies estimate current rates are 100–1,000× (some say up to 10,000×) the background rate — a hallmark of a mass extinction in progress."},
 
-  // ── CONSERVATION ──
+  // UNIT 4: Conservation
   {topic:"conservation",q:"Conservation biology is best defined as:",choices:["The study of agricultural pest control","A field focused on protecting and restoring biodiversity","The management of game species for hunting","The chemistry of environmental pollutants"],answer:1,explain:"Conservation biology is a mission-oriented discipline that synthesises ecology, genetics, and social science to protect biodiversity and restore ecosystems."},
   {topic:"conservation",q:"Which of these is a standard conservation strategy?",choices:["Randomly introducing apex predators everywhere","Maximising total NPP through monocultures","Establishing protected areas and wildlife reserves","Removing all non-native species from every ecosystem"],answer:2,explain:"Protected areas (national parks, marine reserves, wildlife corridors) are a cornerstone conservation strategy alongside habitat restoration and sustainable use."},
   {topic:"conservation",q:"Net Primary Productivity (NPP) is important to conservation because:",choices:["It measures the total number of species in an ecosystem","It represents the energy available to all other trophic levels","It equals the total biomass of all producers","It determines extinction rates directly"],answer:1,explain:"NPP is the energy fixed by photosynthesis minus plant respiration — it fuels every consumer in the food web and sets the ceiling on ecosystem productivity."},
   {topic:"conservation",q:"The ecological footprint measures:",choices:["The area of land a species' population covers","The total amount of biologically productive land and water needed to support a population's consumption","The carbon emissions of a single individual","The number of species lost per year"],answer:1,explain:"The ecological footprint quantifies the biocapacity required to produce resources consumed and absorb waste — a measure of human demand on nature."},
-  {topic:"conservation",q:"Biodiversity loss matters for human wellbeing primarily because:",choices:["Ecosystems with fewer species are always prettier","Diverse ecosystems provide services like clean water, pollination, medicine, and climate regulation","Endangered species are economically valuable for tourism only","Biodiversity loss reduces competition, making agriculture easier"],answer:1,explain:"Biodiversity underpins ecosystem services — pollination, water filtration, carbon storage, nutrient cycling, and disease regulation — that human civilisation depends on."},
-  {topic:"conservation",q:"Which of the following best describes a 'restoration' conservation approach?",choices:["Preventing humans from entering natural areas","Actively rehabilitating degraded habitats to increase biodiversity","Studying species in zoos without returning them to the wild","Passing laws to punish poachers"],answer:1,explain:"Ecological restoration actively repairs damaged ecosystems — replanting native vegetation, reintroducing species, removing invasives, and restoring hydrology."},
   {topic:"conservation",q:"Sustainable use practices in conservation aim to:",choices:["Stop all human harvesting of natural resources","Allow resource use at rates that do not exceed ecosystem regeneration","Maximise short-term economic output from natural systems","Restrict conservation to wealthy nations"],answer:1,explain:"Sustainability means meeting present needs without compromising the ability of future generations to meet theirs — balancing use with regeneration."},
-  {topic:"conservation",q:"Why is North Carolina notable for conservation biology?",choices:["It has no endangered species","It contains exceptionally high biodiversity and several significant conservation projects","It was the first state to ban all pesticides","It has the largest protected area in the US"],answer:1,explain:"NC is a biodiversity hotspot (especially for salamanders, freshwater mussels, and plants) and hosts major conservation efforts in the Sandhills, coastal habitats, and the Appalachians."},
 ];
 
 const FILL = [
-  // community
-  {topic:"community",q:"The full ecological role a species plays — including its resource use, habitat, and behaviour — is called its _____.",answer:"niche",accept:["niche"]},
-  {topic:"community",q:"When competing species evolve to use different resources and thereby reduce competition, this is called resource _____.",answer:"partitioning",accept:["partitioning","resource partitioning"]},
-  {topic:"community",q:"The principle that two species cannot occupy the exact same niche long-term is the competitive _____ principle.",answer:"exclusion",accept:["exclusion","competitive exclusion"]},
-  {topic:"community",q:"An interaction that is +/+ where both species benefit is called _____.",answer:"mutualism",accept:["mutualism"]},
-  {topic:"community",q:"An interaction that is +/0 where one species benefits and the other is unaffected is called _____.",answer:"commensalism",accept:["commensalism"]},
-  {topic:"community",q:"Communities are shaped by species interactions AND the _____ environment.",answer:"physical",accept:["physical","abiotic"]},
-  // succession
+  {topic:"scientific-method",q:"A statement that can potentially be proven false is called a _____ hypothesis.",answer:"testable",accept:["testable","falsifiable"]},
+  {topic:"scientific-method",q:"The variable that a researcher deliberately changes in an experiment is the _____ variable.",answer:"independent",accept:["independent"]},
+  {topic:"scientific-method",q:"In an experiment, the group that receives no treatment is called the _____ group.",answer:"control",accept:["control"]},
+  {topic:"biodiversity",q:"_____ is the variety of life at the genetic, species, and ecosystem levels.",answer:"biodiversity",accept:["biodiversity"]},
+  {topic:"biodiversity",q:"The _____ Index (H') quantifies both species richness and evenness in a community.",answer:"Shannon",accept:["shannon","shannon index"]},
+  {topic:"ecosystems",q:"_____ Primary Productivity (NPP) is the energy available to consumers after plant respiration.",answer:"Net",accept:["net"]},
+  {topic:"ecosystems",q:"The _____ cycle involves nitrogen fixation, nitrification, and denitrification.",answer:"nitrogen",accept:["nitrogen"]},
+  {topic:"evolution",q:"The _____ model uses allele and genotype frequencies to predict inheritance in populations.",answer:"Hardy-Weinberg",accept:["hardy-weinberg","hardy weinberg"]},
+  {topic:"evolution",q:"A _____ is a mutation or genetic difference that is passed to offspring.",answer:"heritable trait",accept:["heritable trait","heritable","trait"]},
+  {topic:"population",q:"The maximum population size an environment can sustain is its _____ capacity.",answer:"carrying",accept:["carrying"]},
+  {topic:"population",q:"In the logistic growth model, r represents the _____ rate of increase.",answer:"intrinsic",accept:["intrinsic"]},
+  {topic:"community",q:"The full ecological role a species plays is called its _____.",answer:"niche",accept:["niche"]},
+  {topic:"community",q:"A _____ species has a disproportionately large effect on community structure.",answer:"keystone",accept:["keystone"]},
   {topic:"succession",q:"Ecological _____ is the process by which communities change over time.",answer:"succession",accept:["succession"]},
-  {topic:"succession",q:"_____ succession begins on bare rock with no existing soil.",answer:"primary",accept:["primary","primary succession"]},
-  {topic:"succession",q:"_____ succession occurs after a disturbance on land that still has existing soil.",answer:"secondary",accept:["secondary","secondary succession"]},
-  {topic:"succession",q:"At _____ disturbance levels, the intermediate disturbance hypothesis predicts the highest species diversity.",answer:"moderate",accept:["moderate","intermediate"]},
-  {topic:"succession",q:"In the _____ model of succession, early species improve the environment for later-arriving species.",answer:"facilitation",accept:["facilitation"]},
-  {topic:"succession",q:"In the _____ model of succession, any established species resists replacement until it dies.",answer:"inhibition",accept:["inhibition"]},
-  {topic:"succession",q:"A community's ability to avoid being changed by a disturbance is called _____.",answer:"resistance",accept:["resistance"]},
-  {topic:"succession",q:"A community's ability to return to its original state after a disturbance is called _____.",answer:"resilience",accept:["resilience"]},
-  // evolution
-  {topic:"evolution",q:"Walking upright on two legs is termed _____.",answer:"bipedalism",accept:["bipedalism","bipedal locomotion","bipedal walking"]},
-  {topic:"evolution",q:"The _____ hypothesis proposes that modern Homo sapiens originated in Africa and spread globally.",answer:"out-of-africa",accept:["out-of-africa","out of africa","african origin","out of africa hypothesis"]},
-  {topic:"evolution",q:"_____ was the first hominin associated with stone tool use.",answer:"homo habilis",accept:["homo habilis","habilis","h. habilis"]},
-  {topic:"evolution",q:"The earliest fully bipedal hominin genus was _____.",answer:"australopithecus",accept:["australopithecus"]},
-  {topic:"evolution",q:"_____ was the first hominin to use fire and migrate out of Africa.",answer:"homo erectus",accept:["homo erectus","erectus","h. erectus"]},
-  {topic:"evolution",q:"Neanderthals and modern humans interbred, leaving _____ DNA in the genomes of non-African people today.",answer:"neanderthal",accept:["neanderthal","neanderthal dna","neandertal"]},
-  {topic:"evolution",q:"New physical traits that open ecological opportunities during evolution are called morphological _____.",answer:"innovations",accept:["innovations","innovation"]},
-  // extinction
-  {topic:"extinction",q:"The acronym _____ summarises the main drivers of the 6th mass extinction.",answer:"hippo",accept:["hippo"]},
-  {topic:"extinction",q:"The _____ extinction (~252 Ma) was the largest of the Big 5, killing ~96% of marine species.",answer:"permian",accept:["permian","permian extinction","end-permian"]},
-  {topic:"extinction",q:"The slow, ongoing baseline rate of species loss is called the _____ extinction rate.",answer:"background",accept:["background","background extinction"]},
-  {topic:"extinction",q:"The K-Pg extinction ended the non-avian _____, allowing mammals to diversify.",answer:"dinosaurs",accept:["dinosaurs","non-avian dinosaurs"]},
-  {topic:"extinction",q:"Current extinction rates are estimated to be _____ to 1,000 times above the background rate.",answer:"100",accept:["100","100 times","one hundred"]},
-  {topic:"extinction",q:"The 'H' in HIPPO stands for _____ destruction.",answer:"habitat",accept:["habitat","habitat destruction"]},
-  // conservation
-  {topic:"conservation",q:"_____ biology is the field dedicated to protecting and restoring biodiversity.",answer:"conservation",accept:["conservation"]},
-  {topic:"conservation",q:"The total biologically productive land and water needed to support a population is measured by its ecological _____.",answer:"footprint",accept:["footprint","ecological footprint"]},
-  {topic:"conservation",q:"Net _____ productivity (NPP) is the energy available to all consumers in an ecosystem.",answer:"primary",accept:["primary","net primary"]},
-  {topic:"conservation",q:"Allowing resource use at rates that do not exceed ecosystem regeneration is called _____ use.",answer:"sustainable",accept:["sustainable","sustainable use"]},
+  {topic:"succession",q:"_____ succession begins on bare rock with no existing soil.",answer:"Primary",accept:["primary"]},
+  {topic:"human-evolution",q:"Walking upright on two legs is termed _____.",answer:"bipedalism",accept:["bipedalism","bipedal"]},
+  {topic:"extinction",q:"The _____ extinction (~252 Ma) was the largest of the Big 5.",answer:"Permian",accept:["permian"]},
+  {topic:"extinction",q:"The 'H' in HIPPO stands for _____ destruction.",answer:"habitat",accept:["habitat"]},
+  {topic:"conservation",q:"_____ biology is the field dedicated to protecting and restoring biodiversity.",answer:"Conservation",accept:["conservation"]},
+  {topic:"conservation",q:"Net _____ productivity (NPP) is the energy available to consumers.",answer:"primary",accept:["primary"]},
 ];
 
 const MATCH = [
-  {topic:"community",pairs:[
-    {term:"Mutualism",def:"+/+ interaction; both species benefit"},
-    {term:"Commensalism",def:"+/0 interaction; one benefits, other unaffected"},
-    {term:"Competition",def:"-/- interaction; both species are harmed"},
-    {term:"Predation",def:"+/- interaction; predator benefits, prey harmed"},
+  {topic:"scientific-method",pairs:[
+    {term:"Hypothesis",def:"Testable prediction based on limited evidence as a starting point"},
+    {term:"Independent variable",def:"The variable the researcher deliberately manipulates"},
+    {term:"Dependent variable",def:"The variable the researcher measures as the outcome"},
+    {term:"Control group",def:"Group receiving no treatment; baseline for comparison"},
+  ]},
+  {topic:"biodiversity",pairs:[
+    {term:"Species richness",def:"Total number of species in a community"},
+    {term:"Species evenness",def:"Relative abundance of each species"},
+    {term:"Shannon Index",def:"Combined measure of richness and evenness"},
+    {term:"Rarefaction",def:"Accounting for sampling effort in diversity comparison"},
+  ]},
+  {topic:"ecosystems",pairs:[
+    {term:"Photosynthesis",def:"Process converting light energy to chemical energy"},
+    {term:"Respiration",def:"Process releasing energy from organic molecules"},
+    {term:"NPP",def:"Energy fixed by producers minus respiration losses"},
+    {term:"Trophic level",def:"Position in a food chain (producer, primary consumer, etc.)"},
+  ]},
+  {topic:"evolution",pairs:[
+    {term:"Allele",def:"Different form of a gene at a locus"},
+    {term:"Genotype",def:"Genetic makeup of an organism"},
+    {term:"Phenotype",def:"Observable traits of an organism"},
+    {term:"Fitness",def:"Reproductive success; ability to survive and reproduce"},
+  ]},
+  {topic:"population",pairs:[
+    {term:"Exponential growth",def:"Population grows by constant multiplication each generation"},
+    {term:"Logistic growth",def:"Population growth slows as it approaches carrying capacity"},
+    {term:"Carrying capacity",def:"Maximum population size environment can sustain"},
+    {term:"Density-dependent",def:"Regulation factor that increases in impact at higher density"},
   ]},
   {topic:"community",pairs:[
-    {term:"Niche",def:"Full ecological role of a species in its community"},
-    {term:"Resource partitioning",def:"Evolving to use different resources to reduce competition"},
-    {term:"Competitive exclusion",def:"Principle: two species cannot share identical niches long-term"},
-    {term:"Keystone species",def:"Species with outsized community effect relative to its biomass"},
+    {term:"Mutualism",def:"+/+ interaction; both species benefit"},
+    {term:"Competition",def:"-/- interaction; both species harmed"},
+    {term:"Predation",def:"+/- interaction; predator benefits, prey harmed"},
+    {term:"Niche",def:"Full ecological role a species plays in its environment"},
   ]},
   {topic:"succession",pairs:[
     {term:"Pioneer species",def:"Hardy early colonizers of bare or disturbed habitat"},
     {term:"Climax community",def:"Stable endpoint of ecological succession"},
     {term:"Primary succession",def:"Succession starting from bare rock with no soil"},
-    {term:"Secondary succession",def:"Succession on existing soil after a disturbance"},
+    {term:"Secondary succession",def:"Succession on existing soil after disturbance"},
   ]},
-  {topic:"succession",pairs:[
-    {term:"Facilitation",def:"Early species improve conditions for later species"},
-    {term:"Inhibition",def:"Established species resist replacement by others"},
-    {term:"Resistance",def:"Ability to avoid change when disturbed"},
-    {term:"Resilience",def:"Ability to recover quickly after disturbance"},
-  ]},
-  {topic:"evolution",pairs:[
+  {topic:"human-evolution",pairs:[
     {term:"Australopithecus",def:"Earliest bipedal hominin genus"},
     {term:"Homo habilis",def:"First hominin associated with stone tool use"},
     {term:"Homo erectus",def:"Used fire and was first to migrate out of Africa"},
-    {term:"Bipedalism",def:"Upright two-legged locomotion; energy-efficient on savannas"},
-  ]},
-  {topic:"evolution",pairs:[
-    {term:"Out-of-Africa",def:"Hypothesis that modern humans originated in Africa then spread globally"},
-    {term:"Neanderthals",def:"Closely related hominins who interbred with modern humans"},
-    {term:"Morphological innovation",def:"New physical traits that open new ecological opportunities"},
-    {term:"Encephalization",def:"Trend of increasing brain size across hominin evolution"},
+    {term:"Bipedalism",def:"Upright two-legged locomotion"},
   ]},
   {topic:"extinction",pairs:[
     {term:"Background extinction",def:"Normal baseline rate of species loss over geological time"},
     {term:"Permian extinction",def:"Largest mass extinction; ~96% of marine species lost"},
-    {term:"HIPPO",def:"Acronym for the main drivers of the 6th mass extinction"},
-    {term:"K-Pg extinction",def:"Mass extinction event that ended non-avian dinosaurs"},
-  ]},
-  {topic:"extinction",pairs:[
-    {term:"Habitat destruction",def:"The 'H' in HIPPO; single largest driver of current extinctions"},
-    {term:"Invasive species",def:"The 'I' in HIPPO; outcompete natives after introduction"},
-    {term:"Overexploitation",def:"The 'O' in HIPPO; harvesting species faster than they reproduce"},
-    {term:"Mass extinction",def:"Rapid global loss of >75% of species in a geologically short time"},
+    {term:"HIPPO",def:"Habitat, Invasive, Pollution, Population, Overexploitation"},
+    {term:"K-Pg extinction",def:"Mass extinction that ended non-avian dinosaurs"},
   ]},
   {topic:"conservation",pairs:[
     {term:"Conservation biology",def:"Field dedicated to protecting and restoring biodiversity"},
-    {term:"Ecological footprint",def:"Bioproductive land and water needed to support a population"},
     {term:"Protected areas",def:"Reserves and parks used as a core conservation strategy"},
-    {term:"Sustainable use",def:"Using resources at rates that ecosystems can regenerate"},
-  ]},
-  {topic:"conservation",pairs:[
-    {term:"NPP",def:"Net primary productivity; energy available to all consumers"},
     {term:"Restoration",def:"Actively rehabilitating degraded habitats"},
-    {term:"Biodiversity",def:"Variety of life at genetic, species, and ecosystem levels"},
-    {term:"Ecosystem services",def:"Benefits humans receive from functioning ecosystems"},
+    {term:"Sustainable use",def:"Using resources at rates that ecosystems can regenerate"},
   ]},
 ];
 
@@ -884,8 +861,8 @@ function showResults() {
   document.getElementById("res-score").textContent = score;
   document.getElementById("res-denom").textContent = `out of ${max} points · ${pct}%`;
   document.getElementById("res-grade").textContent =
-    pct>=90 ? "Outstanding — you've mastered Unit 4! 🌿" :
-    pct>=75 ? "Strong work — a bit more review and you're set." :
+    pct>=90 ? "Outstanding — you've mastered these topics! 🧬" :
+    pct>=75 ? "Strong work — solid understanding here." :
     pct>=55 ? "Getting there — focus on your weak topics below." :
     "Keep going — every review session counts!";
 
